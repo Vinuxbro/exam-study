@@ -60,7 +60,33 @@ notes:[
 <li>Organisational environment aspects (diversity challenge): internal (employees, culture, structure), task/micro (customers, suppliers, competitors), general/macro (PESTEL). Managing diversity: inclusion policies, training, fair HR, communication.</li>
 <li><b>Forecasting</b>: <b>Qualitative</b> – judgement/opinion: Delphi method, expert opinion, market research, sales-force composite (good for new products, little data; subjective). <b>Quantitative</b> – numerical data: time series, moving averages, trend analysis, regression (objective, needs historical data, poor at sudden change).</li>
 <li><b>Manufacturer's specifications</b> – issued by the maker: installation, operating procedures, safety, maintenance schedule, usage conditions, storage, warranty (e.g. drill 220–240 V, max 13 mm, wear goggles, service every 12 months). <b>Product specifications</b> – the required features/quality standards of the product the organisation produces or buys (dimensions, materials, performance) to meet customer needs.</li>
-<li><b>Company performance standards</b>: quantity, quality, time, cost, behaviour/safety standards; KPIs.</li></ul>`}
+<li><b>Company performance standards</b>: quantity, quality, time, cost, behaviour/safety standards; KPIs.</li></ul>`},
+{h:'11. Scheduling & priority rules', html:`<ul><li><b>Scheduling</b> = deciding <b>when</b> each task/job will be done, <b>by whom</b> and with which resources, in what order, so work is finished on time with efficient use of people and equipment. (Planning = what to do; scheduling = when to do it.)</li></ul>
+<table><tr><th>Rule</th><th>Meaning</th><th>Good for</th></tr>
+<tr><td><b>FCFS</b> – First Come, First Served</td><td>Jobs done in the order they arrive</td><td>Fair, simple (bank queue)</td></tr>
+<tr><td><b>LCFS</b> – Last Come, First Served</td><td>Most recent job done first (stack of papers)</td><td>Simple, but unfair to early jobs</td></tr>
+<tr><td><b>EDD</b> – Earliest Due Date</td><td>Job with the nearest deadline first</td><td>Reduces lateness</td></tr>
+<tr><td><b>SPT</b> – Shortest Processing Time</td><td>Shortest job first</td><td>Minimises average completion/waiting time</td></tr>
+<tr><td><b>LPT</b> – Longest Processing Time</td><td>Longest job first</td><td>Big jobs started early; balances machines</td></tr>
+<tr><td><b>CR</b> – Critical Ratio</td><td>CR = time remaining until due date ÷ processing time remaining. <b>Lowest CR first</b> (CR &lt; 1 = already behind)</td><td>Dynamic priority</td></tr>
+<tr><td><b>S/RO</b> – Slack per Remaining Operation</td><td>Slack (time to due date − remaining processing time) ÷ number of remaining operations. Lowest first</td><td>Multi-step jobs</td></tr></table>
+<p><b>Developing a workforce schedule:</b> (1) forecast workload/demand (e.g. studio bookings, shifts needed per day) → (2) convert to staff required per period → (3) check availability, skills, leave and labour-law limits (8 h/day, 45 h/week, weekly holidays) → (4) choose shift patterns (fixed, rotating, part-time) → (5) assign people to shifts fairly (rotate weekends/nights) → (6) build the roster/Gantt chart and communicate it → (7) monitor attendance and overtime, adjust for absences → (8) review against cost and service targets.</p>`},
+{h:'12. Quality management, QMS & procedures', html:`<ul><li><b>Procedure</b> = a written, step-by-step method for carrying out an activity the same way every time (e.g. ingest-and-backup procedure).</li>
+<li><b>Quality management</b> = coordinated activities to direct and control an organisation so its products/services consistently meet customer requirements: quality planning, quality control, quality assurance and quality improvement.</li>
+<li><b>Two aspects of quality</b>: <b>quality of design</b> (how well the specification meets customer needs – features, grade) and <b>quality of conformance</b> (how well the product actually matches that specification). Also described as the <b>producer's view</b> (conformance to specs) and the <b>customer's view</b> (fitness for use / value).</li>
+<li><b>Developing quality specifications</b> – consider: (1) <b>customer requirements</b> (needs, expectations, price); (2) <b>technical/design capability</b> (materials, technology, process capability, cost); (3) <b>standards and regulations</b> (legal, safety, industry standards like broadcast specs). These decide features, tolerances and how quality is measured.</li>
+<li><b>QMS (Quality Management System)</b> = a formal system of policies, processes, procedures and records for achieving quality objectives, e.g. <b>ISO 9001</b>.</li>
+<li><b>Advantages of a QMS</b>: consistent products/services; higher customer satisfaction; less waste, rework and cost; clear responsibilities and procedures; better decisions from data; continuous improvement; legal compliance; stronger reputation and access to markets/tenders.</li>
+<li><b>Traditional vs continuous improvement</b>: traditional = large, infrequent <b>step changes</b> (innovation, new equipment) with performance flat or slipping in between – a <b>staircase graph</b>. Continuous improvement (Kaizen) = many small, ongoing improvements by everyone – a <b>steadily rising line/ramp</b>. Best results combine both.</li>
+<li><b>Continuous improvement tools</b>: flowchart, check sheet, Pareto chart, cause-and-effect (fishbone/Ishikawa) diagram, histogram, control chart, scatter diagram (the 7 QC tools); plus PDCA, 5S, brainstorming, benchmarking.</li>
+<li><b>Using a flowchart</b>: draw the current process with standard symbols (oval = start/end, rectangle = activity, diamond = decision, arrow = flow) → find delays, repeated steps and bottlenecks → redesign → draw the improved flow → standardise. Example: <i>Receive footage → Copy to drive → Verified? (No → re-copy) → Backup → Log → Edit</i>.</li></ul>`},
+{h:'13. Decision making, teams & ethics continuum', html:`<ul><li><b>Improving team performance</b>: clear SMART goals; clear roles; right skill mix; open communication and regular meetings; training and coaching; recognition and rewards; resolving conflict early; resources and support; performance feedback; trust and involvement in decisions.</li>
+<li><b>Group decision-making methods</b>: <b>Brainstorming</b> (many ideas freely, no criticism, then evaluate); <b>Nominal Group Technique</b> (silent individual ideas → round-robin sharing → discussion → private voting/ranking); <b>Delphi technique</b> (experts answer anonymously in rounds until consensus); also consensus, majority voting, and the devil's advocate.</li>
+<li><b>Ethics continuum</b> (range of ethical standards): from <b>unethical/illegal</b> → <b>legal minimum</b> (only obeys the law) → <b>ethical</b> (fair, honest beyond the law) → <b>highly ethical / socially responsible</b> (proactively does good for stakeholders and society). The most suitable for an effective organisation is the <b>ethical / socially responsible</b> end – it builds trust, reputation, loyalty and long-term success.</li>
+<li><b>Good ethics</b>: honesty, fairness and equality, respect, confidentiality, accountability, punctuality, safety. <b>Bad ethics</b>: lying/fraud, favouritism and discrimination, harassment/bullying, misuse of company property or time, bribery, breaking confidentiality, taking credit for others' work.</li>
+<li><b>Advantages of good ethics</b>: trust and teamwork, customer loyalty, good reputation, fewer legal problems, lower staff turnover, better decisions, attracts investors and talent.</li>
+<li><b>Planning tools & techniques</b>: SWOT/PESTEL, forecasting, <b>Gantt charts</b>, <b>PERT/CPM</b> (critical path), budgets, schedules, benchmarking, scenario planning, MBO (management by objectives), KPIs, work breakdown structure.</li>
+<li><b>Planning</b> = deciding in advance what to do, how, when and by whom to achieve objectives. Three plans by time horizon: <b>long-term (strategic)</b>, <b>medium-term (tactical)</b>, <b>short-term (operational)</b>.</li></ul>`}
 ],
 terms:[
 ['Vision','Long-term inspiring picture of what the organisation wants to become.'],
@@ -95,6 +121,21 @@ terms:[
 ['SWOT','Strengths, Weaknesses, Opportunities, Threats.'],
 ['PESTEL','Political, Economic, Social, Technological, Environmental, Legal.'],
 ['Delphi method','Qualitative forecasting via rounds of expert opinion.'],
+['Scheduling','Deciding when, by whom and in what order tasks will be done.'],
+['FCFS','First Come, First Served – jobs in order of arrival.'],
+['LCFS','Last Come, First Served – most recent job first.'],
+['EDD','Earliest Due Date – nearest deadline first.'],
+['SPT','Shortest Processing Time – shortest job first; minimises average waiting time.'],
+['LPT','Longest Processing Time – longest job first.'],
+['Critical Ratio (CR)','Time remaining to due date ÷ processing time remaining; lowest CR first.'],
+['S/RO','Slack per Remaining Operation – slack ÷ number of remaining operations.'],
+['Procedure','Written step-by-step method for doing an activity consistently.'],
+['QMS','Quality Management System – formal policies, processes and records to achieve quality (ISO 9001).'],
+['Quality of design','How well the specification meets customer needs.'],
+['Quality of conformance','How well the product matches its specification.'],
+['Nominal Group Technique','Silent idea generation, round-robin sharing, discussion, then private ranking.'],
+['Ethics continuum','Range from unethical → legal minimum → ethical → socially responsible.'],
+['PERT/CPM','Network planning techniques that find the critical path of a project.'],
 ['Manufacturer\'s specification','Maker\'s instructions on use, safety, maintenance, warranty.']
 ],
 mcq:[
@@ -119,6 +160,16 @@ mcq:[
 ['The Delphi method is a:',['Qualitative forecasting technique','Quantitative regression','Time-management tool','Quality tool'],0,''],
 ['"Operating voltage 220–240 V, service every 12 months" is part of:',['Manufacturer\'s specifications','A mission statement','SWOT','A code of conduct'],0,''],
 ['Broad values like integrity and fairness belong to a:',['Code of ethics','Product specification','Gantt chart','Forecast'],0,''],
+['Which rule schedules the job with the nearest deadline first?',['EDD','FCFS','LPT','LCFS'],0,''],
+['Which rule minimises average waiting time?',['SPT','LPT','LCFS','FCFS'],0,'Shortest Processing Time.'],
+['Critical ratio = ',['Time to due date ÷ remaining processing time','Processing time ÷ due date','Number of jobs ÷ machines','Slack × operations'],0,'Lowest CR first; CR < 1 means behind schedule.'],
+['Jobs processed strictly in order of arrival use:',['FCFS','EDD','SPT','CR'],0,''],
+['ISO 9001 is a standard for a:',['Quality Management System','Financial audit','Environmental law','Broadcast signal'],0,''],
+['How well a product matches its specification is:',['Quality of conformance','Quality of design','Forecasting','Benchmarking'],0,''],
+['Continuous improvement on a graph looks like a:',['Steadily rising ramp','Staircase of big jumps','Flat line','Falling curve'],0,'Traditional innovation = staircase.'],
+['In a flowchart, a decision is drawn as a:',['Diamond','Oval','Rectangle','Circle'],0,''],
+['Silent idea writing followed by round-robin sharing and voting is:',['Nominal Group Technique','Brainstorming','Delphi','Majority vote'],0,''],
+['The most suitable point on the ethics continuum for an effective organisation:',['Ethical / socially responsible','Legal minimum only','Unethical but profitable','No standard'],0,''],
 ['Interpersonal, informational and decisional roles were described by:',['Mintzberg','Tuckman','Deming','Imai'],0,'']
 ],
 exam_q:[
@@ -175,6 +226,50 @@ Best practice: combine both.`},
 2. 5S – Sort, Set in order, Shine, Standardise, Sustain: organised, clean, safe workplace; less search time, fewer accidents, faster work.
 3. Six Sigma (DMAIC) – data-driven reduction of defects and variation; fewer errors, lower cost, consistent quality.
 (Also TQM – total involvement & customer focus; PDCA – structured problem solving.)`},
+{q:'What is scheduling? Explain the priority rules FCFS, LCFS, EDD, SPT, LPT, CR and S/RO.',m:8,a:`Scheduling – deciding when each job/task will be done, in what order, by whom and with which resources, so work finishes on time and resources are used efficiently.
+FCFS – First Come First Served: jobs in order of arrival; fair and simple.
+LCFS – Last Come First Served: newest job first.
+EDD – Earliest Due Date: nearest deadline first; reduces lateness.
+SPT – Shortest Processing Time: shortest job first; minimises average completion and waiting time.
+LPT – Longest Processing Time: longest job first; big jobs started early.
+CR – Critical Ratio = time remaining until due date ÷ processing time remaining; lowest ratio first (CR < 1 = behind schedule).
+S/RO – Slack per Remaining Operation = (time to due date − remaining processing time) ÷ number of remaining operations; lowest first.`},
+{q:'How would you develop a workforce schedule?',m:12,a:`1. Forecast the workload/demand for each period (e.g. productions, customer flow, shifts).
+2. Convert demand into staff required per day/shift and the skills needed.
+3. Check staff availability, skills, leave, and legal limits (8 h/day, 45 h/week, weekly holidays, overtime limits).
+4. Decide shift patterns – fixed, rotating, split, part-time, on-call.
+5. Allocate employees to shifts fairly (rotate nights/weekends, consider preferences).
+6. Prepare the roster (table or Gantt chart) and get approval.
+7. Communicate it early to all staff.
+8. Monitor attendance, overtime and service levels; adjust for absences.
+9. Review regularly for cost, fairness and productivity.
+Example: a TV news unit roster covering morning, evening and night bulletins.`},
+{q:'Explain quality management, the two aspects of quality, and the three aspects considered when developing quality specifications.',m:20,a:`Quality management – coordinated activities to direct and control an organisation with regard to quality: quality planning, control, assurance and improvement, so products/services consistently meet customer requirements.
+Two aspects of quality: (1) Quality of design – how well the specification/features meet customer needs; (2) Quality of conformance – how well the actual product matches the specification. (Also: producer's view vs customer's view.)
+Three aspects for quality specifications:
+1. Customer requirements – needs, expectations, price; decide which features matter.
+2. Technical/design capability – materials, technology, process capability, cost; decide what is achievable and the tolerances.
+3. Standards and regulations – legal, safety and industry standards (e.g. broadcast loudness/format specs).
+Influence: they set the target features, tolerances and tests; good specs lead to consistent quality, fewer defects and satisfied customers.`},
+{q:'Differentiate traditional quality improvement and continuous improvement using a graph. List five continuous improvement tools and explain how a flowchart is used.',m:20,a:`Traditional improvement – occasional big step changes (new technology, major projects), with little change or decline between them → staircase graph (performance on Y, time on X).
+Continuous improvement (Kaizen) – small, frequent improvements by everyone → steadily rising line. Combining both gives the best results.
+Tools: flowchart, check sheet, Pareto chart, fishbone (cause-and-effect) diagram, histogram, control chart, scatter diagram, PDCA, 5S.
+Flowchart use: map the current process with standard symbols (oval start/end, rectangle activity, diamond decision, arrows) → identify delays, duplication, bottlenecks → redesign → draw the improved process → standardise and train.
+Example: Start → Receive raw footage → Copy to drive → Copy verified? (No → re-copy) → Backup to second drive → Log clips → Send to editor → End.`},
+{q:'What is a QMS? List five advantages of a QMS to an organisation.',m:8,a:`Procedure: a written step-by-step way of performing an activity consistently.
+QMS: a formal system of policies, processes, procedures, responsibilities and records used to achieve quality objectives and customer satisfaction (e.g. ISO 9001).
+Advantages: (1) consistent products/services; (2) higher customer satisfaction; (3) less waste, rework and cost; (4) clear roles and procedures; (5) decisions based on data; (6) continuous improvement; (7) legal/regulatory compliance; (8) better reputation and access to tenders/markets.`},
+{q:'Explain three successful group decision-making methods, and how to improve team performance.',m:10,a:`Group decision making:
+1. Brainstorming – members generate many ideas freely without criticism; ideas are then evaluated and the best selected.
+2. Nominal Group Technique – each member writes ideas silently, shares them in turn, the group discusses, then members rank/vote privately; avoids domination by strong personalities.
+3. Delphi technique – experts give opinions anonymously in several rounds, with summaries fed back, until consensus.
+(Also: consensus, majority vote, devil's advocate.)
+Improving team performance: clear SMART goals; defined roles; right skill mix; open communication; training/coaching; recognition and rewards; resolve conflict; provide resources; regular feedback; involve members in decisions.`},
+{q:'Explain the ethics continuum and the advantages of good ethics. List five good and five bad workplace ethics.',m:20,a:`Code of ethics: a written set of values and principles that guides how employees should behave and make decisions.
+Ethics continuum: unethical/illegal → legal minimum (obeys only the law) → ethical (honest and fair beyond the law) → socially responsible (actively benefits stakeholders and society). The ethical/socially responsible standard is best for an effective organisation.
+Good ethics: honesty, fairness, respect, confidentiality, accountability, punctuality, safety.
+Bad ethics: fraud/lying, favouritism/discrimination, harassment, misuse of company resources, bribery, breaching confidentiality.
+Advantages: trust and teamwork, customer loyalty, reputation, fewer legal risks, lower staff turnover, attracts talent and investors, better long-term performance.`},
 {q:'Short notes: (a) Stages of team work (b) Mission provides a road map to success (c) 5S (d) SWOT & PESTEL (e) Pomodoro & time blocking (f) TQM principles (g) Code of ethics vs code of conduct (h) Product vs manufacturer specifications.',m:20,a:`(a) Forming, storming, norming, performing, adjourning – one line each.
 (b) Mission defines purpose, customers and methods – guides decisions, aligns staff, measurable direction, communicates identity, links daily work to the vision.
 (c) Sort, Set in order, Shine, Standardise, Sustain – Japanese workplace organisation method; quality, safety, efficiency.
@@ -203,12 +298,14 @@ questions:[
 Q3 (i) assumptions: new competitor/price war, economic downturn, price increase/tax (sugar tax), poor distribution, seasonal change, health trends, poor marketing, product quality issue, demotivated staff.
 (ii) Mintzberg roles: interpersonal (leader, liaison), informational (monitor, disseminator), decisional (disturbance handler, resource allocator, negotiator, entrepreneur).
 (iii) Leader – motivate with recognition, incentives, team meetings; Monitor – analyse sales data by region; Disseminator – share findings and new targets; Disturbance handler – fix distribution/pricing problems; Resource allocator – give budget for promotions, training; Entrepreneur – new promotions, products, channels; Negotiator – better deals with distributors.`},
+{q:`<b>2017 paper (page 2).</b> 4(i) How to improve team performance (5) (ii) Decision making – three successful group decision-making methods (5). 5(i) Ethics continuum standards; select the most suitable for an effective organisation (5) (ii) Tools and techniques of planning in management (5). 6(i) Define "procedure" (2) (ii) What is a Quality Management System (QMS)? (3) (iii) Five advantages of a QMS (5).`, a:`See notes 12 and 13 and the exam questions on QMS, group decision making and the ethics continuum. Planning tools: SWOT/PESTEL, forecasting, Gantt chart, PERT/CPM, budgets, schedules, benchmarking, MBO, KPIs.`},
+{q:`<b>2018 paper (page 2).</b> 4(i) What is a code of ethics? (5) (ii) Five good ethics in a workplace (5) (iii) Five bad ethics (5) (iv) Advantages of good ethics (5). 5(i) Meaning of quality management (5) (ii) Two aspects of quality (5) (iii) Three aspects when developing quality specifications and how they influence quality (10). 6(i) Traditional quality improvement vs continuous improvement – explain with a graph (10) (ii) Five tools for continuous improvement; explain using a flowchart with an example (10). 7(i) Meaning of planning (5) (ii) Three plans by time horizon (5) (iii) Why planning is important. 8(i) What is scheduling? (3) (ii) Meaning of FCFS, LCFS, EDD, SPT, LPT, CR, S/RO (5) (iii) How to develop a workforce schedule (12).`, a:`See notes 2, 11, 12, 13 and the matching exam questions. Q7: planning = deciding in advance what, how, when and who; long-term/strategic, medium-term/tactical, short-term/operational; importance – direction, reduces uncertainty, efficient resources, coordination, basis for control.`},
 {q:`<b>2017 paper.</b> 1(i) Core functions of the management process (5) (ii) Organising the college Awurudu / Thaipongal festival – activities under each function (5). 2(i) Importance of competency assessment (5) (ii) Unstructured competency testing methods – explain two (5). 3. "Stressful situation is the big barrier to effective time management." (i) Effects of stress (4) (ii) How to control stressful situations (6).`, a:`See notes 3, 5, 7. Unstructured methods: on-the-job observation, informal interview/discussion, self-assessment, peer feedback, portfolio.`},
 {q:`<b>2016 paper.</b> 1(i) Core elements of the organisational goal process and how to use it to achieve objectives (5) (ii) Three environmental aspects of a diverse organisational environment and how to manage them (5). 2(i) Importance of competency assessment (5) (ii) Structured competency testing methods – explain two (5). 3(i) Five steps for effective time management (5) (ii) Time-wasting situations and suggestions (5). 4(i) Define "team" and types of working team (ii) How to recruit the best member for the team (5). 5(i) Objectives of a code of conduct (5) (ii) Explain each with value to the organisation (5).`, a:`Goal process: vision → mission → goals → SMART objectives → action plans → implement → monitor & evaluate → feedback.
 Environmental aspects: internal (staff diversity, culture), task (customers, suppliers, competitors), general (PESTEL) – manage via inclusion policy, training, communication, environmental scanning.
 Others: see notes 5, 6, 7, 8.`}
 ],
-note:'Pattern: vision/mission, Eisenhower matrix, PDCA/5S, competency assessment, team stages and work-process diagrams appear in almost every paper. Practise drawing the process diagram and the 2×2 matrix.'
+note:'All 8 scanned pages of the past-papers PDF are now included (pages 7–8 repeat the 2016 paper). Pattern: vision/mission, Eisenhower matrix, PDCA/5S, competency assessment, team stages and work-process diagrams appear in almost every paper. Practise drawing the process diagram and the 2×2 matrix.'
 },
 files:['13 EMPM 03/EMPM 3 Planning and Scheduling Work at Workplace Lesson 1.pptx','13 EMPM 03/EMPM 3 Planning and Scheduling Work at Workplace Lesson 2.pptx','13 EMPM 03/Past Papers EMPM 3.pdf','13 EMPM 03/Empm 03 (22Batch) paper.pdf','13 EMPM 03/WhatsApp Image 2026-11-18 at 3.35.39 PM.jpeg','13 EMPM 03/WhatsApp Image 2026-11-18 at 3.35.54 PM.jpeg','13 EMPM 03/Assignment.pdf','13 EMPM 03/Presentation Guidelines.pdf']
 });

@@ -1,6 +1,6 @@
 M({
 id:'ethics', code:'D32T003M19 / D32T001M19', title:'Ethics, Intellectual Property Rights and Media Law', lecturer:'Ms. Teroshanie Dahanayaka', basis:'mixed',
-overview:`Classroom only had the two assignments (media &amp; democracy case study; reporting violence ethically). So the notes combine those topics with the standard syllabus: media ethics principles, intellectual property (copyright, trademarks, patents, Sri Lanka IP Act No. 36 of 2003), and media law (freedom of expression, defamation, contempt, privacy, RTI Act). Use Sri Lankan examples in answers.`,
+overview:`Key law details (IP Act terms, RTI time limits, the 2002 defamation repeal, Online Safety Act 2024) were checked against official and legal sources. Classroom only had the two assignments (media &amp; democracy case study; reporting violence ethically). So the notes combine those topics with the standard syllabus: media ethics principles, intellectual property (copyright, trademarks, patents, Sri Lanka IP Act No. 36 of 2003), and media law (freedom of expression, defamation, contempt, privacy, RTI Act). Use Sri Lankan examples in answers.`,
 notes:[
 {h:'1. Ethics & media ethics', html:`<ul><li><b>Ethics</b> = moral principles about right and wrong that guide behaviour. <b>Law</b> = rules enforced by the state. Something can be legal but unethical.</li>
 <li><b>Media ethics</b> = principles guiding journalists and media producers in what they publish and how.</li>
@@ -28,9 +28,9 @@ notes:[
 <li><b>Article 15(2)</b>: restrictions in the interests of racial and religious harmony, parliamentary privilege, contempt of court, defamation, incitement to an offence; 15(7) national security, public order, morality.</li>
 <li>International: UDHR Article 19, ICCPR Article 19.</li></ul>`},
 {h:'5. Media laws (Sri Lanka)', html:`<table><tr><th>Law / concept</th><th>Key point</th></tr>
-<tr><td><b>Defamation</b></td><td>Publishing a false statement that harms a person's reputation. <b>Libel</b> = written/broadcast (permanent); <b>slander</b> = spoken. Criminal defamation was repealed in SL in 2002; it is now civil. Defences: <b>truth/justification, fair comment, privilege, consent</b>.</td></tr>
+<tr><td><b>Defamation</b></td><td>Publishing a false statement that harms a person's reputation. <b>Libel</b> = written/broadcast (permanent); <b>slander</b> = spoken. Criminal defamation was repealed by the <b>Penal Code (Amendment) Act No. 12 of 2002</b>; it is now only a civil wrong. Defences: <b>truth/justification, fair comment, privilege, consent</b>.</td></tr>
 <tr><td><b>Contempt of court</b></td><td>Publishing material that prejudices a fair trial or disrespects the court; sub judice rule.</td></tr>
-<tr><td><b>Right to Information Act No. 12 of 2016</b></td><td>Citizens can request information from public authorities; Information Officers must reply within 14 days; RTI Commission.</td></tr>
+<tr><td><b>Right to Information Act No. 12 of 2016</b></td><td>Citizens can request information from public authorities; the Information Officer must decide within <b>14 days</b> (can be extended up to 21 days); appeals go to the Designated Officer within 14 days, then to the <b>RTI Commission</b>.</td></tr>
 <tr><td>Sri Lanka Press Council Law No. 5 of 1973</td><td>Regulates newspapers; code of ethics.</td></tr>
 <tr><td>Official Secrets Act (1955)</td><td>Bans disclosure of classified state information.</td></tr>
 <tr><td>Parliamentary privileges</td><td>Restrictions on reporting parliament unfairly.</td></tr>
@@ -43,8 +43,8 @@ notes:[
 <tr><td><b>Copyright</b></td><td>Original literary, artistic, musical, audiovisual works, software, broadcasts. Automatic – no registration.</td><td>Author's life + <b>70 years</b> (audiovisual: 70 years from publication)</td></tr>
 <tr><td><b>Related (neighbouring) rights</b></td><td>Performers, producers of sound recordings, broadcasting organisations.</td><td>50 years</td></tr>
 <tr><td><b>Trademark</b></td><td>Logos, names, symbols that identify goods/services. Registered.</td><td>10 years, renewable</td></tr>
-<tr><td><b>Patent</b></td><td>New inventions (novel, inventive, industrially applicable).</td><td>20 years</td></tr>
-<tr><td><b>Industrial design</b></td><td>Appearance of a product.</td><td>5 years ×2 renewals (15)</td></tr>
+<tr><td><b>Patent</b></td><td>New inventions (novel, inventive, industrially applicable).</td><td>20 years from the filing date</td></tr>
+<tr><td><b>Industrial design</b></td><td>Appearance of a product.</td><td>Fixed term, renewable (see IP Act)</td></tr>
 <tr><td>Geographical indications</td><td>e.g. "Ceylon Tea".</td><td>–</td></tr></table>
 <ul><li><b>Economic rights</b>: reproduce, distribute, adapt, translate, broadcast, perform publicly. <b>Moral rights</b>: to be named as author (attribution) and object to distortion (integrity) – cannot be sold.</li>
 <li><b>Fair use / fair dealing</b>: limited use without permission for news reporting, criticism/review, teaching, research, quotation with credit.</li>

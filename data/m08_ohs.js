@@ -1,6 +1,6 @@
 M({
 id:'ohs', code:'Foundation – OHS', title:'Occupational Health & Safety (OHS)', lecturer:'Mr. V. S. Imbulpitiya', basis:'mixed',
-overview:`<b>Covers:</b> what OHS is and why it matters, employer &amp; employee duties, ethics of safety, hazards &amp; risk assessment, hierarchy of control, PPE, emergency planning (you had an Emergency Plan template), safety on film/TV sets, and Sri Lankan legislation – <b>Shop &amp; Office Employees Act</b> and <b>Workmen's Compensation Ordinance</b> (your legislation assessment). Check exact figures (hours, leave days, compensation amounts) against the act PDFs in the Files tab.`,
+overview:`<b>Covers:</b> what OHS is and why it matters, employer &amp; employee duties, ethics of safety, hazards &amp; risk assessment, hierarchy of control, PPE, emergency planning (you had an Emergency Plan template), safety on film/TV sets, and Sri Lankan legislation – <b>Shop &amp; Office Employees Act</b> and <b>Workmen's Compensation Ordinance</b> (your legislation assessment). All figures for the two laws below were checked against the act PDFs from your class (section numbers given).`,
 notes:[
 {h:'1. What is OHS & why is it important?', html:`<ul><li><b>OHS</b> = the discipline concerned with protecting the <b>safety, health and welfare</b> of people at work (and others affected by work).</li>
 <li><b>Health</b> = physical, mental &amp; social well-being (not just absence of disease). <b>Safety</b> = freedom from unacceptable risk of harm.</li>
@@ -32,20 +32,40 @@ notes:[
 <li>Alarm &amp; communication method; evacuation routes &amp; maps; <b>assembly point</b>; head count.</li>
 <li>First aid arrangements; fire equipment locations; shutting down power/gas.</li>
 <li>Training and regular drills; review after incidents.</li></ul>`},
-{h:'8. Shop & Office Employees Act No. 19 of 1954', html:`<p>Regulates <b>employment, hours of work and remuneration</b> of employees in shops and offices (including media offices). Enforced by the <b>Commissioner of Labour</b>.</p>
-<ul><li><b>Hours</b>: normally 8 hours a day / 45 hours a week (excluding meal intervals); <b>overtime</b> paid at <b>1½ times</b> the normal rate, with limits on overtime hours.</li>
-<li><b>Intervals</b>: rest/meal interval after a set number of continuous hours.</li>
-<li><b>Weekly holidays</b>: shops – one and a half days off a week (a full holiday + a half-holiday) with pay.</li>
-<li><b>Leave</b>: annual holidays (14 days after one year), casual leave (7 days), public holidays.</li>
-<li><b>Women &amp; young persons</b>: restrictions on employing women at night (with exceptions/permits) and on employing children/young persons.</li>
-<li><b>Maternity benefits</b>: paid maternity leave (84 working days) and nursing intervals; cannot be dismissed because of pregnancy.</li>
-<li><b>Remuneration</b>: wages paid on time; deductions limited; records kept.</li>
-<li><b>Commissioner of Labour</b>: inspects premises and records, issues orders, permits &amp; exemptions, prosecutes offences, handles complaints.</li></ul>`},
-{h:'9. Workmen\'s Compensation Ordinance No. 19 of 1934', html:`<ul><li>Employer must pay compensation if a workman suffers <b>personal injury by accident arising out of and in the course of employment</b>, or certain <b>occupational diseases</b>.</li>
-<li>Covers death, permanent total disablement, permanent partial disablement, and temporary disablement (half-monthly payments).</li>
-<li><b>Employer not liable</b> for: injury not causing disablement beyond a few days (waiting period); injury (other than death/permanent disablement) caused by the worker being under the influence of <b>alcohol/drugs</b>, <b>wilful disobedience</b> of safety rules, or <b>wilful removal of safety devices</b>.</li>
-<li>Compensation depends on the worker's monthly wage and the type of injury (schedules of percentage loss of earning capacity).</li>
-<li><b>Procedure</b>: workman/dependants give <b>notice of the accident</b> to the employer as soon as possible; employer reports fatal/serious accidents to the <b>Commissioner for Workmen's Compensation</b>; claim made within the time limit (normally 6 months – late claims allowed with reasonable cause); medical examination; Commissioner decides disputes; compensation deposited with the Commissioner for death cases.</li></ul>`},
+{h:'8. Shop & Office Employees Act No. 19 of 1954 (checked against the act)', html:`<p>Full name: <b>Shop and Office Employees (Regulation of Employment and Remuneration) Act No. 19 of 1954</b>. Regulates employment, hours of work and remuneration in shops and offices. Enforced by the <b>Commissioner of Labour</b>.</p>
+<table><tr><th>Topic</th><th>What the Act says</th></tr>
+<tr><td>Working hours (s.3)</td><td>Normal maximum <b>8 hours a day</b> and <b>45 hours a week</b>, excluding meal/rest intervals. No more than <b>12 hours</b> may elapse between starting and finishing work in a day (overtime not counted).</td></tr>
+<tr><td>Overtime (Regs 6–7)</td><td>Maximum <b>12 hours of overtime a week</b>. Paid separately for each hour at not less than <b>1½ times</b> the ordinary hourly rate. Overtime = work beyond 45 hours a week.</td></tr>
+<tr><td>Weekly holidays (s.5)</td><td><b>One whole holiday + one half-holiday</b> every week, with full pay if the employee worked at least <b>28 hours</b> that week (excluding overtime). Must be given that week or the next. With the Commissioner's written sanction they can be accumulated within a month. A half-holiday = not more than 5 hours' work.</td></tr>
+<tr><td>Annual holiday (s.6)</td><td><b>First year</b> depends on start date: Jan–Mar → <b>14 days</b>; Apr–Jun → <b>10</b>; Jul–Sep → <b>7</b>; Oct–Dec → <b>4</b>. <b>Second and later years: 14 days</b> with full pay, at least <b>7 consecutive</b>. Taken in the following year on agreed days.</td></tr>
+<tr><td>Casual leave (s.6(3))</td><td>Up to <b>7 days a year</b> with full pay for private business, illness or other reasonable cause. In the first year: 1 day for each 2 complete months of service.</td></tr>
+<tr><td>Public holidays (s.7)</td><td>Holidays with full pay on public holidays declared by the Minister (<b>not more than 9</b>). If required to work with the Commissioner's sanction → a substitute holiday before 31 Dec <b>or double pay</b>.</td></tr>
+<tr><td>Full Moon Poya Day (s.7A–7B)</td><td>Holiday on every Poya Day (no extra day if it falls on another holiday). If employed on a Poya Day → paid at least <b>1½ times</b> the normal daily rate.</td></tr>
+<tr><td>Meal intervals (Schedule)</td><td>Work covering 11 a.m.–2 p.m. → <b>1 hour</b> break; 4–6 p.m. → <b>½ hour</b>; 7–10 p.m. → <b>1 hour</b>. Otherwise ½ hour after every <b>4 hours</b> of continuous work.</td></tr>
+<tr><td>Children & young persons (s.10)</td><td>Children <b>under 14</b> must not be employed. Males under 18 must not work <b>before 6 a.m. or after 6 p.m.</b> (males 16+ may work in hotels/restaurants/entertainment until 10 p.m.). Females and males under 18: max <b>9 hours a day</b> including overtime and intervals (Reg 2).</td></tr>
+<tr><td>Women at night (s.10(2))</td><td>Females must not be employed <b>before 6 a.m. or after 6 p.m.</b>, except women 18+: in a shop/office until <b>8 p.m.</b>; in a hotel/restaurant until <b>10 p.m.</b>; prescribed work in residential hotels; airline ground hostess, hotel receptionist (Reg 3).</td></tr>
+<tr><td>Health & welfare (s.11–16)</td><td>Suitable <b>lighting and ventilation</b>; employees not made to live on the premises (with exceptions); facilities for meals; <b>sanitary conveniences and washing facilities</b>; <b>seats for female shop assistants</b> – at least 1 seat for every 3 women serving customers.</td></tr>
+<tr><td>Records & notices (s.17–18)</td><td>Give each employee particulars of employment conditions; display a list of employees; keep a record of hours worked, overtime, holidays and leave; display the minimum wage notice; keep prescribed records.</td></tr>
+<tr><td>Commissioner of Labour</td><td>Can require information/returns from employers (s.47), <b>enter and inspect</b> premises at any reasonable hour and examine records, sanction holiday work and accumulation, decide disputes (e.g. who is executive/managerial), recover unpaid wages and prosecute offences.</td></tr></table>`},
+{h:'8b. Shop & Office Act – maternity & remuneration (checked)', html:`<p><b>Maternity (Part IA) – as written in your class PDF:</b></p><ul>
+<li>Leave <b>before confinement</b>: after giving notice that she expects to be confined within 14 days – paid for up to <b>14 days</b> (s.18B(1), 18C).</li>
+<li>Leave <b>after confinement</b>: <b>70 days</b> if she had no child or one child; <b>28 days</b> if she already has two or more children, or if the child is not born alive (s.18B(2)). Fully paid.</li>
+<li>No work <b>injurious to her or the child</b> for up to 3 months before and <b>3 months after</b> confinement (s.18D).</li>
+<li>Employment <b>cannot be terminated</b> because of pregnancy, confinement or related illness; the burden of proof is on the employer (s.18E). No notice of dismissal during maternity leave (s.18F).</li>
+<li>Maternity leave is <b>in addition</b> to other holidays and leave (s.18H).</li></ul>
+<div class="tip"><b>Newer law:</b> the class PDF is an older version. <b>Amendment Act No. 14 of 2018</b> gives <b>84 days</b> of maternity leave for <b>every</b> live birth, regardless of how many children (about 14 before + 70 after). In the exam, give the figures your lecturer taught and mention the 2018 amendment.</div>
+<p><b>Remuneration (Part II, s.19):</b> wages must be paid in <b>legal tender directly to the employee</b>, with no deductions except <b>authorised deductions</b> made with the employee's consent. Total deductions at one time must not exceed <b>60%</b> of the wages due. Tax deductions and court orders are allowed. Authorised deductions (Reg 18) include pension/provident/insurance contributions, food and lodging, house rent, security deposits, approved amenities, goods bought from the employer, and <b>fines</b> for absence, lateness, damage, negligence, sleeping on duty or disobeying lawful orders.</p>`},
+{h:'9. Workmen\'s Compensation Ordinance (checked against the act)', html:`<ul><li>Came into force <b>1 August 1935</b>; amended many times (e.g. Act No. 15 of 1990).</li>
+<li><b>Liability (s.3)</b>: the employer must pay compensation if a workman suffers <b>personal injury by accident arising out of and in the course of employment</b>.</li>
+<li><b>"Arising out of and in the course of employment"</b>: the injury happened <i>while doing the job</i> (time, place, duties) and was <i>caused by</i> the work or its risks.</li>
+<li><b>Not liable (s.3 proviso)</b>: (a) injury causing disablement for <b>not more than 3 days</b>; (b) injury <b>not resulting in death</b> caused by the worker being <b>under the influence of drink or drugs</b>, <b>wilful disobedience</b> of a safety order or rule, or <b>wilful removal/disregard of a safety guard</b>.</li>
+<li><b>Occupational diseases (s.4–5)</b>: a disease listed in <b>Schedule III</b> contracted while employed in the related process is treated as an injury by accident. Part A diseases qualify at once; Part B diseases need <b>6 months' continuous service</b> with that employer. It is presumed to arise from the employment unless the employer proves otherwise. Other diseases qualify only if directly caused by the work.</li>
+<li><b>Compensation (s.6 + Schedule IV)</b>, based on monthly wage bands:<br>• <b>Death</b> – lump sum to dependants (Schedule IV column 2)<br>• <b>Permanent total disablement</b> – lump sum (column 3)<br>• <b>Permanent partial</b> – % of the permanent-total amount according to loss of earning capacity (Schedule I)<br>• <b>Temporary disablement</b> – <b>half-monthly payments</b> from the 16th day, for the disablement or up to <b>5 years</b>.<br>In the class PDF, Schedule IV runs from Rs. 181,665 (death, lowest wage band) up to a maximum of <b>Rs. 550,000</b>.</li>
+<li>Death compensation must be <b>deposited with the Commissioner</b>, who distributes it to dependants.</li>
+<li><b>Notice & claim (s.16)</b>: notice of the accident must be given <b>as soon as practicable</b>, before the worker voluntarily leaves the job; the claim must be made within <b>2 years</b> of the accident (or of death).</li>
+<li><b>Medical examination (s.21)</b>: if the employer offers a free medical examination within 3 days of the notice, the worker must attend.</li>
+<li><b>Employer must report (s.57)</b>: if the worker dies or is absent for <b>7 consecutive days</b>, the employer must report the accident to the Commissioner within <b>14 days</b>.</li>
+<li><b>Commissioner for Workmen's Compensation</b>: settles claims and disputes, records agreements, holds inquiries, receives deposits, distributes compensation, can order medical examinations and review payments.</li></ul>`},
 {h:'10. Other Sri Lankan OHS laws', html:`<ul><li><b>Factories Ordinance No. 45 of 1942</b> – health, safety &amp; welfare in factories (machinery guarding, ventilation, sanitation, first aid).</li>
 <li>Maternity Benefits Ordinance; Employment of Women, Young Persons and Children Act; Wages Boards Ordinance.</li>
 <li><b>National Institute of Occupational Safety &amp; Health (NIOSH)</b>; Department of Labour – Industrial Safety Division.</li>
@@ -65,7 +85,13 @@ terms:[
 ['RCD','Residual Current Device – cuts power on earth leakage, preventing shocks.'],
 ['Assembly point','Safe place where everyone gathers after evacuation.'],
 ['Shop & Office Employees Act','1954 law on hours, holidays, leave, remuneration of shop/office staff.'],
-['Overtime rate','1½ times the normal hourly rate.'],
+['Overtime rate','1½ times the normal hourly rate; max 12 hours overtime a week.'],
+['Normal working hours (Shop & Office)','8 hours a day, 45 hours a week.'],
+['Annual holiday (2nd year onwards)','14 days with full pay, at least 7 consecutive.'],
+['Casual leave','Up to 7 days a year with full pay.'],
+['Poya Day work rate','At least 1½ times the normal daily rate.'],
+['Workmen\'s compensation claim time limit','Within 2 years of the accident or death.'],
+['Workmen\'s compensation – minor injury','Employer not liable if disablement lasts 3 days or less.'],
 ['Commissioner of Labour','Enforces the Shop & Office Employees Act.'],
 ['Workmen\'s Compensation Ordinance','1934 law – employer compensates work-related accidents.'],
 ['"Arising out of and in the course of employment"','Test for employer liability for an injury.'],
@@ -87,6 +113,17 @@ mcq:[
 ['Employer may NOT be liable (non-fatal) if the worker was:',['Drunk or wilfully disobeyed safety rules','Following instructions','Wearing PPE','Working overtime'],0,''],
 ['An event that nearly caused injury is a:',['Near miss','Accident','Hazard','Compensation'],0,''],
 ['The first step of risk assessment is:',['Identify hazards','Buy PPE','Record findings','Review'],0,''],
+['Normal maximum working hours under the Shop & Office Act:',['8 hours a day, 45 a week','10 hours a day, 60 a week','6 hours a day, 30 a week','12 hours a day, 72 a week'],0,'Section 3.'],
+['Maximum overtime per week (Shop & Office regulations):',['12 hours','5 hours','20 hours','No limit'],0,'Regulation 6.'],
+['Weekly holidays under the Shop & Office Act:',['One whole holiday and one half-holiday','Two whole holidays','One half-holiday only','None'],0,'Section 5 – with full pay if 28 hours worked.'],
+['Annual holiday from the second year of employment:',['14 days','7 days','21 days','4 days'],0,'At least 7 days must be consecutive.'],
+['An employee working on a Poya Day must be paid at least:',['1½ times the daily rate','The normal rate','Double','Half'],0,'Section 7B.'],
+['Without exceptions, women may not work in shops/offices:',['Before 6 a.m. or after 6 p.m.','After 10 p.m. only','On weekends','More than 4 hours'],0,'Women 18+ may work until 8 p.m. in shops/offices.'],
+['Minimum age for employment in a shop or office:',['14 years','12 years','16 years','18 years'],0,'Section 10.'],
+['Maximum total deductions from wages at one time:',['60% of wages','10%','100%','25%'],0,'Section 19.'],
+['Under the Ordinance, the claim for compensation must be made within:',['2 years','6 months','1 month','10 years'],0,'Section 16.'],
+['The employer must report a serious accident to the Commissioner within:',['14 days','3 days','6 months','1 year'],0,'Section 57 – if death or 7 days\' absence.'],
+['Temporary disablement compensation is paid as:',['Half-monthly payments','One lump sum only','Daily cash','Free holidays'],0,''],
 ['Who must report hazards they see?',['Employees','Only managers','Only visitors','Nobody'],0,'']
 ],
 exam_q:[
@@ -112,17 +149,19 @@ Substitution – LED panels instead of hot tungsten.
 Engineering – sandbags, safety chains, RCDs, cable ramps.
 Administrative – trained electricians only, safety briefing, signs, no-go zones.
 PPE – heat gloves, safety shoes.`},
-{q:'Explain the main provisions of the Shop and Office Employees Act regarding hours of work, holidays, women employees and maternity.',m:12,a:`Hours: normal working hours limited per day (8) and per week (45), excluding intervals; overtime only within limits and paid at 1½ times the normal rate.
-Intervals: rest/meal break after a set number of hours.
-Holidays: weekly holiday of one and a half days (full + half-holiday) with pay; annual holidays (14 days) and casual leave (7 days); public holidays.
-Women: restrictions on employing women during night hours except under permitted conditions; protection of young persons.
-Maternity: paid maternity leave (84 working days), nursing intervals, protection from dismissal due to pregnancy.
-Commissioner of Labour inspects, issues permits/exemptions and prosecutes violations.
-(Check exact numbers in the act PDF.)`},
+{q:'Explain the main provisions of the Shop and Office Employees Act regarding hours of work, holidays, women employees and maternity.',m:12,a:`Hours (s.3): max 8 hours a day and 45 hours a week, excluding intervals; no more than 12 hours from start to finish of a working day. Overtime max 12 hours a week, paid at not less than 1½ times the hourly rate.
+Intervals (Schedule): 1 hour if work covers 11 a.m.–2 p.m., ½ hour for 4–6 p.m., 1 hour for 7–10 p.m.; otherwise ½ hour after every 4 continuous hours.
+Weekly holidays (s.5): one whole holiday + one half-holiday each week, with full pay if at least 28 hours worked.
+Annual holiday (s.6): first year 14/10/7/4 days depending on start quarter; from the second year 14 days (at least 7 consecutive). Casual leave up to 7 days a year.
+Public holidays & Poya (s.7–7B): paid public holidays (max 9 declared); double pay or substitute holiday if worked; Poya Day holiday, or at least 1½ times pay if worked.
+Women (s.10): not before 6 a.m. or after 6 p.m.; women 18+ may work until 8 p.m. in shops/offices and 10 p.m. in hotels/restaurants. Children under 14 cannot be employed.
+Maternity (Part IA): up to 14 days paid leave before confinement; 70 days after (28 days if 2+ children or no live birth) per the class act – now 84 days for every birth under the 2018 amendment; no injurious work; no dismissal due to pregnancy.
+Commissioner of Labour inspects premises and records, requires information, sanctions exceptions and prosecutes violations.`},
 {q:'Explain employer liability and the claim procedure under the Workmen\'s Compensation Ordinance.',m:12,a:`Liability: the employer must pay compensation when a workman suffers personal injury by accident arising out of and in the course of employment (or a listed occupational disease), resulting in death or disablement.
-Not liable: injury that does not disable beyond the waiting period; injury (not death/permanent disablement) caused by the worker being under the influence of drink/drugs, wilful disobedience of a safety order, or wilful removal of a safety guard.
-Compensation types: death (to dependants), permanent total, permanent partial, temporary disablement (half-monthly payments), based on wages and injury schedule.
-Procedure: notice of accident to employer as soon as possible; employer reports to the Commissioner for Workmen's Compensation; claim made within the time limit (usually 6 months); medical examination; Commissioner settles disputes; in death cases compensation is deposited with the Commissioner for distribution to dependants.`},
+Not liable: injury that disables for 3 days or less; injury not resulting in death caused by the worker being under the influence of drink/drugs, wilful disobedience of a safety order/rule, or wilful removal/disregard of a safety guard.
+Occupational diseases in Schedule III are treated as injury by accident (Part B needs 6 months' continuous service).
+Compensation (s.6, Schedule IV by monthly wage band): death – lump sum to dependants; permanent total disablement – lump sum; permanent partial – % of the permanent-total amount by loss of earning capacity (Schedule I); temporary – half-monthly payments from the 16th day for up to 5 years. Maximum in the class act: Rs. 550,000.
+Procedure: notice of the accident as soon as practicable and before leaving the job; claim within 2 years of the accident/death (s.16); free medical examination if offered within 3 days (s.21); employer reports deaths or 7-day absences to the Commissioner within 14 days (s.57); death compensation is deposited with the Commissioner, who distributes it; the Commissioner settles disputes.`},
 {q:'What should an emergency plan for a TV studio include?',m:8,a:`• Types of emergencies covered (fire, electrical, medical, flood, bomb threat).
 • Emergency contacts (110 fire, 1990 ambulance, 119 police) and responsible persons/fire wardens.
 • Alarm system and communication method.
