@@ -23,6 +23,14 @@ const when = d => d < 0 ? 'Finished' : d === 0 ? 'Today' : d === 1 ? 'Tomorrow' 
 const ICON = { post: '🎞️', audio: '🎧', english: '🗣️', editing: '✂️', broadcast: '📡', ict: '💻', ethics: '⚖️', ohs: '🦺', graphics: '🎨', prodesign: '🏛️', makeup: '💄', direction: '🎬', empm: '📋', avtech: '🎥' };
 const MODS = EXAMS.map((e, i) => { const m = MODULES.find(x => x.id === e.id); return m && Object.assign({}, m, { exam: e, hue: (250 + i * 37) % 360 }); }).filter(Boolean);
 const byId = id => MODS.find(m => m.id === id);
+const SRC = { c: ['ok', '📚 Lecturer\'s materials'], m: ['warn', '📚+🌐 Class topic + general detail'], g: ['grey', '🌐 General knowledge'], p: ['grey', '📝 Past-paper topic · general answer'] };
+const srcOf = (m, i) => { const s = (window.SOURCES || {})[m.id] || ''; return s.length === 1 ? s : (s[i] || 'g'); };
+const srcPill = (m, i) => { const [c, t] = SRC[srcOf(m, i)]; return `<span class="pill ${c}">${t}</span>`; };
+function srcSummary(m) { const n = (m.notes || []).length, c = { c: 0, m: 0, g: 0, p: 0 }; for (let i = 0; i < n; i++) c[srcOf(m, i)]++; return c; }
+function srcBadge(m) { const c = srcSummary(m), n = (m.notes || []).length || 1;
+  if (c.c === n) return '<span class="pill ok">📚 Lecturer\'s materials</span>';
+  if (c.c + c.m === 0) return '<span class="pill grey">🌐 General knowledge</span>';
+  return c.c / n >= 0.7 ? `<span class="pill ok">📚 Mostly lecturer's materials</span>` : `<span class="pill warn">📚+🌐 Part lecturer, part general</span>`; }
 const ico = (m, cls = 'mico') => `<span class="${cls}" style="background:hsl(${m.hue} 85% 94%);color:hsl(${m.hue} 60% 35%)">${ICON[m.id] || '📘'}</span>`;
 
 // ---- progress ----
@@ -108,7 +116,7 @@ function renderHome() {
   <div class="grid">${list.length ? list.map(m => { const p = progress(m), d = daysTo(m.exam.date);
     return `<a class="card mod ${d < 0 ? 'past' : ''}" href="#m-${m.id}">
       <div class="mhead">${ico(m)}<div><div class="t">${esc(m.title)}</div><div class="date">${fmt(m.exam.date)} · ${esc(m.exam.time)}</div></div></div>
-      <div>${d < 0 ? '<span class="pill grey">Finished</span>' : `<span class="pill ${d <= 3 ? 'bad' : ''}">${when(d)}</span>`}${m.paper ? '<span class="pill grey">📝 past paper</span>' : ''}</div>
+      <div>${d < 0 ? '<span class="pill grey">Finished</span>' : `<span class="pill ${d <= 3 ? 'bad' : ''}">${when(d)}</span>`}${srcBadge(m)}${m.paper ? '<span class="pill grey">📝 past paper</span>' : ''}</div>
       <div class="bar"><i style="width:${p.pct}%"></i></div>
       <div class="foot"><span>${p.pct}% ready</span><span>Open →</span></div></a>`; }).join('') : '<div class="empty"><b>🎉</b>Nothing here.</div>'}</div>`;
   view.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; save(); renderHome(); });
@@ -163,12 +171,14 @@ function renderModule(m, tab) {
 function paneNotes(m, el) {
   const read = S.read[m.id] = S.read[m.id] || {};
   const notes = m.notes || [];
-  const basisTip = m.basis !== 'class' ? `<div class="tip">${m.basis === 'mixed' ? 'Some topics here are filled in from standard course knowledge because Classroom had little material on them.' : 'No class files were posted for this module in Google Classroom, so these notes follow the standard HND syllabus topics. Check them against your own lecture notes.'}</div>` : '';
-  const tocHtml = () => notes.map((n, i) => `<button data-go="${i}" class="${read[i] ? 'done' : ''}">${read[i] ? '✓ ' : ''}${esc(n.h)}</button>`).join('');
+  const sc = srcSummary(m);
+  const basisTip = `<div class="card src-key"><b>Where these notes come from</b><div class="row" style="margin-top:8px">${['c', 'm', 'g', 'p'].filter(k => sc[k]).map(k => `${SRC[k][1].replace(/^(\S+) /, `<span class="pill ${SRC[k][0]}">$1 `) + '</span>'}<span class="small mute" style="margin-right:12px">${sc[k]} topic${sc[k] > 1 ? 's' : ''}</span>`).join('')}</div>
+    <p class="small mute" style="margin:8px 0 0">${sc.c + sc.m === 0 ? 'No class files were posted for this module in Google Classroom, so every topic follows the standard HND syllabus. Check against your own lecture notes.' : '<b>Lecturer\'s materials</b> = taken from the files your lecturer posted in Google Classroom (see the Files tab). <b>General knowledge</b> = standard course content added because Classroom had nothing on that topic — check it against your own lecture notes.'}</p></div>`;
+  const tocHtml = () => notes.map((n, i) => `<button data-go="${i}" class="${read[i] ? 'done' : ''}" title="${SRC[srcOf(m, i)][1]}">${read[i] ? '✓ ' : ''}${esc(n.h)}${srcOf(m, i) === 'c' ? '' : ' <span class="mute">🌐</span>'}</button>`).join('');
   el.innerHTML = `<div class="card"><div class="row"><b>📌 Topics in this module</b><span class="sp"></span><span class="small mute" id="rc">${Object.keys(read).length} of ${notes.length} learned</span></div>
     <div class="bar"><i id="rbar" style="width:${notes.length ? Object.keys(read).length / notes.length * 100 : 0}%"></i></div>
     <div class="toc" id="toc" style="margin-top:12px">${tocHtml()}</div>${m.overview ? `<div class="small" style="margin-top:12px">${m.overview}</div>` : ''}</div>${basisTip}` +
-    notes.map((n, i) => `<section class="card notes ${read[i] ? 'learned' : ''}" id="n${i}"><h3>${esc(n.h)}</h3><div class="tw">${n.html}</div>
+    notes.map((n, i) => `<section class="card notes ${read[i] ? 'learned' : ''} s-${srcOf(m, i)}" id="n${i}"><div>${srcPill(m, i)}</div><h3>${esc(n.h)}</h3><div class="tw">${n.html}</div>
     <div class="row" style="margin-top:12px"><button class="btn ${read[i] ? 'ok' : 'ghost'}" data-i="${i}">${read[i] ? '✓ Learned' : '☐ Mark as learned'}</button></div></section>`).join('');
   const bindToc = () => el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => document.getElementById('n' + b.dataset.go).scrollIntoView({ behavior: 'smooth' }));
   bindToc();
@@ -192,7 +202,7 @@ function paneCards(m, el) {
   const show = () => {
     const i = order[k], [t, d] = terms[i];
     const known = Object.values(box).filter(b => b >= 3).length;
-    el.innerHTML = `<div class="hint"><span>💡</span><span>Look at the term and <b>say the meaning out loud</b>, then tap the card to check. Cards you miss come back sooner.</span></div>
+    el.innerHTML = `<div class="hint"><span>💡</span><span>Look at the term and <b>say the meaning out loud</b>, then tap the card to check. Cards you miss come back sooner. Cards are made from this module's notes.</span></div>
       <div class="qtop"><span>Card ${k + 1} of ${order.length}</span><span>${known} / ${terms.length} known</span></div>
       <div class="bar"><i style="width:${known / terms.length * 100}%"></i></div>
       <div class="fwrap"><div class="fcard ${flipped ? 'flip' : ''}" id="fc"><div class="face front">${esc(t)}<small>Tap to see the meaning</small></div><div class="face backf">${esc(d)}<small>Did you know it?</small></div></div></div>
@@ -253,7 +263,7 @@ function paneExam(m, el) {
   if (!qs.length) { el.innerHTML = '<div class="card empty"><b>✍️</b>No exam questions for this module yet.</div>'; return; }
   const rated = qs.filter((_, i) => (done[i] || {}).r).length;
   const lab = { good: ['ok', '✓ Nailed it'], ok: ['warn', '~ Partly'], bad: ['bad', '✗ Need work'] };
-  el.innerHTML = `<div class="hint"><span>💡</span><span>Write your answer (or say it out loud), then tap <b>Show model answer</b> and rate yourself. Answers follow the marker's pattern: <b>define → explain → example</b>.</span></div>
+  el.innerHTML = `<div class="hint"><span>💡</span><span>Write your answer (or say it out loud), then tap <b>Show model answer</b> and rate yourself. Answers follow the marker's pattern: <b>define → explain → example</b>. Model answers are written from the notes, so they use the same sources (see the labels on the Notes tab).</span></div>
     <div class="qtop"><span>${rated} of ${qs.length} practised</span></div><div class="bar"><i style="width:${rated / qs.length * 100}%"></i></div>` +
     qs.map((q, i) => `<div class="card" id="q${i}">${q.m ? `<span class="pill grey marks">${q.m} marks</span>` : ''}<b>${i + 1}. ${esc(q.q)}</b>
       <textarea placeholder="Type your answer here… (saved on this device)" data-i="${i}">${esc((done[i] || {}).txt || '')}</textarea>
@@ -271,7 +281,7 @@ function paneExam(m, el) {
 
 function panePaper(m, el) {
   const p = m.paper;
-  el.innerHTML = `<div class="card"><b>📝 ${esc(p.title)}</b><p class="mute small">${esc(p.rules)}</p>
+  el.innerHTML = `<div class="hint"><span>📚</span><span>The <b>questions</b> are the real ones from your past / model papers posted in Classroom. The <b>answer guides</b> are written for you from the notes (not from the lecturer).</span></div><div class="card"><b>📝 ${esc(p.title)}</b><p class="mute small">${esc(p.rules)}</p>
     <div class="row"><button class="btn" id="mock">⏱ Start timed mock (${p.minutes || 180} min)</button><span class="timer" id="tm"></span></div></div>` +
     p.questions.map((q, i) => `<div class="card"><b>Q${i + 1}.</b> ${q.q}${q.a ? `<div class="row" style="margin-top:10px"><button class="btn ghost" data-pa="${i}">💡 Answer guide</button></div><div id="pa${i}"></div>` : ''}</div>`).join('') +
     (p.note ? `<div class="tip">${p.note}</div>` : '');
