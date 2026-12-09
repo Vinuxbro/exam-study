@@ -285,8 +285,15 @@ function panePaper(m, el) {
 
 function paneFiles(m, el) {
   const local = location.protocol === 'file:';
-  el.innerHTML = `<div class="card src"><b>📁 Original class files</b><p class="mute small">Downloaded from Google Classroom into Downloads › Exam Materials.</p>
-    ${(m.files || []).length ? (local ? '' : '<div class="tip">These files are saved on your laptop. To open them with one click, open the app from <b>index.html</b> on the laptop.</div>') + `<ul>${m.files.map(f => local ? `<li><a href="${MATERIALS_ROOT}${f.split('/').map(encodeURIComponent).join('/')}" target="_blank">📄 ${esc(f.split('/').pop())}</a></li>` : `<li>📄 ${esc(f.split('/').pop())}</li>`).join('')}</ul>` : '<p>No files were posted for this module in Classroom.</p>'}</div>`;
+  const D = window.DRIVE || {};
+  const kind = f => { const e = (f.split('.').pop() || '').toLowerCase(); return e === 'pdf' ? ['📕', 'PDF'] : /docx?$/.test(e) ? ['📘', 'Word'] : /pptx?$/.test(e) ? ['📙', 'PowerPoint'] : /xlsx?$/.test(e) ? ['📗', 'Excel'] : /mp4|mov/.test(e) ? ['🎬', 'Video'] : /png|jpe?g/.test(e) ? ['🖼️', 'Image'] : ['📄', 'File']; };
+  const files = m.files || [];
+  el.innerHTML = files.length ? `<div class="hint"><span>💡</span><span><b>View</b> opens the file in Google Drive; <b>Download</b> saves it to your device. Sign in with the Google account you use for Classroom.${local ? ' <b>Laptop copy</b> opens the file already saved in Downloads › Exam Materials.' : ''}</span></div>
+    <div class="files">${files.map(f => { const id = D[f], [ic, k] = kind(f), name = f.split('/').pop();
+      return `<div class="card file"><span class="fic">${ic}</span><div class="fn"><b>${esc(name.replace(/\.[^.]+$/, ''))}</b><span class="small mute">${k}</span></div><div class="row fa">
+        ${id ? `<a class="btn soft" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">👁 View</a><a class="btn ghost" href="https://drive.google.com/uc?export=download&id=${id}" target="_blank" rel="noopener">⬇ Download</a>` : ''}
+        ${local ? `<a class="btn ghost" href="${MATERIALS_ROOT}${f.split('/').map(encodeURIComponent).join('/')}" target="_blank">💻 Laptop copy</a>` : ''}</div></div>`; }).join('')}</div>`
+    : '<div class="card empty"><b>📁</b>No files were posted for this module in Google Classroom.</div>';
 }
 
 // ---- MISTAKES ----
