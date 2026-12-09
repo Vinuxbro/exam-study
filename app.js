@@ -4,81 +4,122 @@ const $ = (s, el = document) => el.querySelector(s);
 const view = $('#view');
 const KEY = 'examStudy.v1';
 let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
-const S = Object.assign({ read: {}, cards: {}, quiz: {}, mistakes: {}, exam: {}, theme: '' }, saved);
+const S = Object.assign({ read: {}, cards: {}, quiz: {}, mistakes: {}, exam: {}, theme: '', last: null, hideHelp: 0, filter: 'upcoming' }, saved);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1600); };
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1700); };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let keyHandler = null;
+document.addEventListener('keydown', e => { if (keyHandler && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) keyHandler(e); });
 
 // ---- dates ----
 const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const daysTo = s => Math.round((parse(s) - today()) / 864e5);
 const fmt = s => parse(s).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const when = d => d < 0 ? 'Finished' : d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : `In ${d} days`;
 
 // ---- modules joined with exam dates ----
-const MODS = EXAMS.map(e => { const m = MODULES.find(x => x.id === e.id); return m && Object.assign({}, m, { exam: e }); }).filter(Boolean);
+const ICON = { post: '🎞️', audio: '🎧', english: '🗣️', editing: '✂️', broadcast: '📡', ict: '💻', ethics: '⚖️', ohs: '🦺', graphics: '🎨', prodesign: '🏛️', makeup: '💄', direction: '🎬', empm: '📋', avtech: '🎥' };
+const MODS = EXAMS.map((e, i) => { const m = MODULES.find(x => x.id === e.id); return m && Object.assign({}, m, { exam: e, hue: (250 + i * 37) % 360 }); }).filter(Boolean);
 const byId = id => MODS.find(m => m.id === id);
+const ico = (m, cls = 'mico') => `<span class="${cls}" style="background:hsl(${m.hue} 85% 94%);color:hsl(${m.hue} 60% 35%)">${ICON[m.id] || '📘'}</span>`;
 
 // ---- progress ----
 function progress(m) {
   const n = (m.notes || []).length, r = Object.keys(S.read[m.id] || {}).length;
   const cards = (m.terms || []).length, known = Object.values(S.cards[m.id] || {}).filter(b => b >= 3).length;
   const best = (S.quiz[m.id] || {}).best || 0;
-  const ex = (m.exam_q || []).length, exDone = Object.keys(S.exam[m.id] || {}).length;
+  const ex = (m.exam_q || []).length, exDone = Object.keys(S.exam[m.id] || {}).filter(k => (S.exam[m.id][k] || {}).r).length;
   const parts = [n ? r / n : 0, cards ? known / cards : 0, best / 100, ex ? exDone / ex : 0];
   return { pct: Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100), r, n, known, cards, best, exDone, ex };
 }
 
 // ---- router ----
-function go(hash) { location.hash = hash; }
+const go = h => { location.hash = h; };
 window.addEventListener('hashchange', render);
-$('#homeBtn').onclick = () => go('');
-$('#themeBtn').onclick = () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); };
+$('#themeBtn').onclick = () => { S.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); };
 const hostTheme = document.documentElement.dataset.theme;
-function applyTheme() { document.documentElement.dataset.theme = S.theme || hostTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+function applyTheme() { const t = S.theme || hostTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dataset.theme = t; $('#themeBtn').textContent = t === 'dark' ? '☀️' : '🌙'; }
 applyTheme();
-let sTimer, searchQ = ''; $('#search').addEventListener('input', e => { clearTimeout(sTimer); sTimer = setTimeout(() => { const q = e.target.value.trim(); searchQ = q; if (q.length > 1) { location.hash === '#search' ? render() : go('search'); } else if (location.hash === '#search') go(''); }, 250); });
+
+// search box
+let sTimer, searchQ = '';
+const sIn = $('#search'), sClr = $('#clearS');
+sIn.addEventListener('input', () => { sClr.style.display = sIn.value ? 'block' : 'none'; clearTimeout(sTimer); sTimer = setTimeout(() => { searchQ = sIn.value.trim(); if (location.hash === '#search') render(); else if (searchQ.length > 1) go('search'); }, 220); });
+sIn.addEventListener('keydown', e => { if (e.key === 'Enter') { searchQ = sIn.value.trim(); location.hash === '#search' ? render() : go('search'); } });
+sClr.onclick = () => { sIn.value = ''; searchQ = ''; sClr.style.display = 'none'; if (location.hash === '#search') render(); sIn.focus(); };
+$('#bSearch').onclick = e => { e.preventDefault(); location.hash === '#search' ? render() : go('search'); setTimeout(() => sIn.focus(), 50); };
 
 function render() {
   const [page, a, b] = location.hash.replace(/^#/, '').split('-');
-  window.scrollTo(0, 0);
-  if (page === 'm' && byId(a)) return renderModule(byId(a), b || 'notes');
-  if (page === 'search' && searchQ.length > 1) return renderSearch(searchQ);
+  keyHandler = null; clearInterval(window.__mt);
+  if (page !== 'search' && sIn.value) { sIn.value = ''; searchQ = ''; sClr.style.display = 'none'; }
+  document.querySelectorAll('[data-nav]').forEach(x => x.classList.toggle('on', x.dataset.nav === (page === 'm' ? 'home' : page || 'home')));
+  if (page === 'm' && byId(a)) { const tab = b || 'notes'; S.last = { id: a, tab }; save(); return renderModule(byId(a), tab); }
+  renderModule.cur = null; window.scrollTo(0, 0);
+  if (page === 'search') return renderSearch(searchQ);
   if (page === 'mistakes') return renderMistakes();
   if (page === 'plan') return renderPlan();
   renderHome();
 }
 
 // ---- HOME ----
+const TABS = [['notes', '📖', 'Notes'], ['cards', '🃏', 'Flashcards'], ['quiz', '✅', 'Quiz'], ['examq', '✍️', 'Exam questions'], ['paper', '📝', 'Past paper'], ['files', '📁', 'Files']];
+const tabName = k => (TABS.find(t => t[0] === k) || TABS[0])[2];
 function renderHome() {
   const upcoming = MODS.filter(m => daysTo(m.exam.date) >= 0);
   const next = upcoming[0];
   const totalMist = Object.values(S.mistakes).reduce((a, o) => a + Object.keys(o).length, 0);
   const overall = Math.round(MODS.reduce((a, m) => a + progress(m).pct, 0) / MODS.length);
+  const h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  const last = S.last && byId(S.last.id);
+  const nd = next && daysTo(next.exam.date);
+  const f = S.filter;
+  const list = MODS.filter(m => f === 'all' ? 1 : f === 'done' ? daysTo(m.exam.date) < 0 : daysTo(m.exam.date) >= 0);
   view.innerHTML = `
-  <h1>Your exams</h1>
-  <p class="mute">14 papers from ${fmt(MODS[0].exam.date)} to ${fmt(MODS[MODS.length - 1].exam.date)}. Notes and questions are built from your Google Classroom materials and past/model papers.</p>
-  <div class="hero">
-    <div class="card">${next ? `<div class="mute small">Next exam</div><div class="big">${daysTo(next.exam.date) === 0 ? 'Today' : daysTo(next.exam.date) + ' days'}</div><div><b>${esc(next.title)}</b><br><span class="mute small">${fmt(next.exam.date)} · ${next.exam.time}</span></div><div class="row" style="margin-top:10px"><button class="btn" onclick="location.hash='m-${next.id}'">Study it now</button></div>` : '<div class="big">All done 🎉</div>'}</div>
-    <div class="card"><div class="mute small">Overall readiness</div><div class="big">${overall}%</div><div class="bar"><i style="width:${overall}%"></i></div><div class="row" style="margin-top:10px"><button class="btn ghost" onclick="location.hash='plan'">Day-by-day plan</button></div></div>
-    <div class="card"><div class="mute small">Mistake bank</div><div class="big">${totalMist}</div><div class="mute small">questions you got wrong — revise them before each exam</div><div class="row" style="margin-top:10px"><button class="btn ghost" ${totalMist ? '' : 'disabled'} onclick="location.hash='mistakes'">Review mistakes</button></div></div>
+  <section class="hero">
+    <div class="hi">${greet} 👋</div>
+    ${next ? `<h1>Next up: ${esc(next.title)}</h1>
+    <div class="sub">${fmt(next.exam.date)} · ${esc(next.exam.time)}</div>
+    <div class="count"><b>${nd === 0 ? 'Today' : nd}</b>${nd === 0 ? '' : nd === 1 ? 'day to go' : 'days to go'}</div>
+    <div class="row">
+      <a class="btn white" href="#m-${next.id}-notes">📖 Read notes</a>
+      <a class="btn glass" href="#m-${next.id}-quiz">✅ Quick quiz</a>
+      <a class="btn glass" href="#m-${next.id}-cards">🃏 Flashcards</a>
+    </div>` : '<h1>All exams finished 🎉</h1><div class="sub">Well done!</div>'}
+    ${last && (!next || last.id !== next.id) ? `<div class="row" style="margin-top:14px"><a class="btn glass" href="#m-${last.id}-${S.last.tab}">↩ Continue: ${esc(last.title)} · ${tabName(S.last.tab)}</a></div>` : ''}
+  </section>
+  <div class="stats">
+    <a class="stat" href="#plan"><div class="n">${overall}%</div><div class="l">Overall ready</div><div class="bar"><i style="width:${overall}%"></i></div></a>
+    <a class="stat" href="#plan"><div class="n">${upcoming.length}</div><div class="l">Exams left · see plan</div></a>
+    <a class="stat" href="#mistakes"><div class="n">${totalMist}</div><div class="l">Mistakes to revise</div></a>
   </div>
-  <h2>Modules in exam order</h2>
-  <div class="grid">${MODS.map(m => { const p = progress(m), d = daysTo(m.exam.date);
-    return `<div class="card mod" onclick="location.hash='m-${m.id}'">
-      <div class="date">${fmt(m.exam.date)} · ${m.exam.time} ${d < 0 ? '<span class="pill">done</span>' : d <= 3 ? `<span class="pill bad">${d === 0 ? 'today' : d + 'd'}</span>` : `<span class="pill">${d}d</span>`}</div>
-      <div class="t">${esc(m.title)}</div>
-      <div class="small mute">${esc(m.lecturer || '')}</div>
-      <div class="small">${m.basis === 'class' ? '<span class="pill ok">from class materials</span>' : m.basis === 'mixed' ? '<span class="pill warn">class + general</span>' : '<span class="pill warn">general (no class files)</span>'}${m.paper ? '<span class="pill">past/model paper</span>' : ''}</div>
-      <div class="bar"><i style="width:${p.pct}%"></i></div><div class="small mute">${p.pct}% ready</div></div>`; }).join('')}</div>`;
+  ${S.hideHelp ? '' : `<div class="card"><div class="row"><b>How to study a module</b><span class="sp"></span><button class="btn ghost" id="hideHelp" style="padding:5px 12px;font-size:13px">Got it, hide</button></div>
+    <div class="steps">
+      <div class="step"><b>📖</b>1. Read the <b>notes</b> and tick “learned”</div>
+      <div class="step"><b>🃏</b>2. Test yourself with <b>flashcards</b></div>
+      <div class="step"><b>✅</b>3. Take the <b>quiz</b> until 80%+</div>
+      <div class="step"><b>✍️</b>4. Write answers to <b>exam questions</b></div>
+      <div class="step"><b>📝</b>5. Try the <b>past paper</b> with the timer</div>
+    </div><p class="small mute" style="margin:10px 0 0">Your progress saves automatically on this device. Use 🔍 search to find any topic across all modules.</p></div>`}
+  <h2>Your modules</h2>
+  <div class="filters">${[['upcoming', `Upcoming (${upcoming.length})`], ['all', `All (${MODS.length})`], ['done', `Finished (${MODS.length - upcoming.length})`]].map(([k, t]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${t}</button>`).join('')}</div>
+  <div class="grid">${list.length ? list.map(m => { const p = progress(m), d = daysTo(m.exam.date);
+    return `<a class="card mod ${d < 0 ? 'past' : ''}" href="#m-${m.id}">
+      <div class="mhead">${ico(m)}<div><div class="t">${esc(m.title)}</div><div class="date">${fmt(m.exam.date)} · ${esc(m.exam.time)}</div></div></div>
+      <div>${d < 0 ? '<span class="pill grey">Finished</span>' : `<span class="pill ${d <= 3 ? 'bad' : ''}">${when(d)}</span>`}${m.paper ? '<span class="pill grey">📝 past paper</span>' : ''}</div>
+      <div class="bar"><i style="width:${p.pct}%"></i></div>
+      <div class="foot"><span>${p.pct}% ready</span><span>Open →</span></div></a>`; }).join('') : '<div class="empty"><b>🎉</b>Nothing here.</div>'}</div>`;
+  view.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; save(); renderHome(); });
+  const hb = $('#hideHelp'); if (hb) hb.onclick = () => { S.hideHelp = 1; save(); renderHome(); };
 }
 
 // ---- PLAN ----
 function renderPlan() {
-  // Spread study days: each day before an exam is given to the nearest upcoming exam(s); revision on exam eve.
   const rows = []; const start = today();
   const last = parse(MODS[MODS.length - 1].exam.date);
+  const link = m => `<a href="#m-${m.id}"><b>${esc(m.title)}</b></a>`;
   for (let d = new Date(start); d <= last; d.setDate(d.getDate() + 1)) {
     const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const examToday = MODS.filter(m => m.exam.date === iso);
@@ -86,82 +127,122 @@ function renderPlan() {
     let task = '';
     if (upcoming.length) {
       const n1 = upcoming[0], gap = Math.round((parse(n1.exam.date) - d) / 864e5);
-      if (gap === 1) task = `Final revision: <b>${esc(n1.title)}</b> — key terms + mistake bank + one timed mock.`;
-      else if (gap === 2) task = `<b>${esc(n1.title)}</b>: exam questions (write answers), then quiz until 80%+.`;
-      else { const later = upcoming[1]; task = `<b>${esc(n1.title)}</b>: read notes + flashcards.` + (later && gap > 3 ? ` Extra hour: start <b>${esc(later.title)}</b> notes.` : ''); }
+      if (gap === 1) task = `🔥 Final revision: ${link(n1)} — key terms, mistake bank and one timed mock.`;
+      else if (gap === 2) task = `✍️ ${link(n1)}: write exam answers, then quiz until 80%+.`;
+      else { const later = upcoming[1]; task = `📖 ${link(n1)}: read notes + flashcards.` + (later && gap > 3 ? ` Extra hour: start ${link(later)}.` : ''); }
     }
-    rows.push(`<tr class="${+d === +start ? 'today' : ''}"><td>${d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</td><td>${examToday.length ? examToday.map(m => `<span class="pill bad">EXAM</span> ${esc(m.title)} (${m.exam.time})`).join('<br>') + (task ? '<br>' : '') : ''}${task}</td></tr>`);
+    const isToday = +d === +start;
+    rows.push(`<div class="day ${isToday ? 'today' : ''} ${examToday.length ? 'exam' : ''}"><div class="d">${isToday ? 'Today' : d.toLocaleDateString('en-GB', { weekday: 'short' })}<small>${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</small></div><div>${examToday.map(m => `<span class="pill bad">EXAM</span> ${link(m)} <span class="small mute">(${esc(m.exam.time)})</span><br>`).join('')}${task}</div></div>`);
   }
-  view.innerHTML = `<h1>Day-by-day study plan</h1><p class="mute">Auto-built from today to your last exam. Highlighted row = today.</p><div class="card"><table class="plan">${rows.join('')}</table></div>`;
+  view.innerHTML = `<h1>🗓️ Day-by-day study plan</h1><p class="mute">Built automatically from today to your last exam. Tap a module name to open it.</p><div class="card">${rows.join('')}</div>`;
 }
 
 // ---- MODULE ----
-const TABS = [['notes', 'Short notes'], ['cards', 'Flashcards'], ['quiz', 'Quiz'], ['examq', 'Exam questions'], ['paper', 'Past / model paper'], ['files', 'Files']];
 function renderModule(m, tab) {
   const p = progress(m), d = daysTo(m.exam.date);
+  const count = { notes: (m.notes || []).length, cards: (m.terms || []).length, quiz: (m.mcq || []).length, examq: (m.exam_q || []).length, paper: m.paper ? m.paper.questions.length : 0, files: (m.files || []).length };
+  const tabs = TABS.filter(([k]) => k !== 'paper' || m.paper);
+  const prevTab = location.hash.split('-')[0] === '#m' && renderModule.cur === m.id;
+  renderModule.cur = m.id;
   view.innerHTML = `
-  <div class="small mute"><a href="#home" style="color:inherit">Home</a> › ${esc(m.code || '')}</div>
-  <h1>${esc(m.title)}</h1>
-  <div class="row small"><span class="pill ${d <= 3 && d >= 0 ? 'bad' : ''}">${fmt(m.exam.date)} · ${m.exam.time}${d >= 0 ? ` · ${d === 0 ? 'today' : d + ' days left'}` : ''}</span>${m.lecturer ? `<span class="pill">${esc(m.lecturer)}</span>` : ''}<span class="pill ok">${p.pct}% ready</span></div>
-  ${m.basis !== 'class' ? `<div class="tip">${m.basis === 'mixed' ? 'Some topics below are filled in from standard course knowledge because Classroom had little material on them.' : 'No class files were posted for this module in Google Classroom, so these notes follow the standard HND syllabus topics. Check them against your own lecture notes.'}</div>` : ''}
-  <div class="tabs">${TABS.filter(([k]) => k !== 'paper' || m.paper).map(([k, t]) => `<button class="tab ${k === tab ? 'on' : ''}" onclick="location.hash='m-${m.id}-${k}'">${t}</button>`).join('')}</div>
-  <div id="pane"></div>`;
-  ({ notes: paneNotes, cards: paneCards, quiz: paneQuiz, examq: paneExam, paper: panePaper, files: paneFiles }[tab] || paneNotes)(m, $('#pane'));
+  <a class="back" href="#home">← All modules</a>
+  <div class="mhero">${ico(m)}<div style="flex:1;min-width:200px"><h1>${esc(m.title)}</h1>
+    <div class="row small" style="margin-top:4px"><span class="pill ${d <= 3 && d >= 0 ? 'bad' : ''}">📅 ${fmt(m.exam.date)} · ${esc(m.exam.time)}</span><span class="pill grey">${when(d)}</span><span class="pill ok mobonly">${p.pct}% ready</span>${m.lecturer ? `<span class="pill grey">👤 ${esc(m.lecturer)}</span>` : ''}</div></div>
+    <div class="ring" style="--p:${p.pct}" title="${p.pct}% ready"><span>${p.pct}%</span></div></div>
+  <nav class="tabs">${tabs.map(([k, i, t]) => `<a class="tab ${k === tab ? 'on' : ''}" href="#m-${m.id}-${k}">${i} ${t}${count[k] ? ` <em>${count[k]}</em>` : ''}</a>`).join('')}</nav>
+  <div id="pane"></div>
+  <div class="nextbar" id="nextbar"></div>`;
+  const pane = $('#pane');
+  ({ notes: paneNotes, cards: paneCards, quiz: paneQuiz, examq: paneExam, paper: panePaper, files: paneFiles }[tab] || paneNotes)(m, pane);
+  const ix = tabs.findIndex(t => t[0] === tab), pv = tabs[ix - 1], nx = tabs[ix + 1];
+  $('#nextbar').innerHTML = `${pv ? `<a class="btn ghost" href="#m-${m.id}-${pv[0]}">← ${pv[2]}</a>` : '<span></span>'}${nx ? `<a class="btn soft" href="#m-${m.id}-${nx[0]}">Next: ${nx[1]} ${nx[2]} →</a>` : ''}`;
+  if (prevTab) { const t = $('.tabs'); window.scrollTo({ top: Math.max(0, t.offsetTop - 70), behavior: 'instant' }); } else window.scrollTo(0, 0);
+  $('.tab.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 
 function paneNotes(m, el) {
   const read = S.read[m.id] = S.read[m.id] || {};
-  el.innerHTML = (m.overview ? `<div class="card">${m.overview}</div>` : '') + (m.notes || []).map((n, i) => `
-    <div class="card notes" id="n${i}"><h3>${esc(n.h)}</h3>${n.html}
-    <div class="row" style="margin-top:8px"><button class="btn ${read[i] ? 'ok' : 'ghost'}" data-i="${i}">${read[i] ? '✓ Learned' : 'Mark as learned'}</button></div></div>`).join('');
-  el.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const i = b.dataset.i; read[i] ? delete read[i] : (read[i] = 1); save(); b.className = 'btn ' + (read[i] ? 'ok' : 'ghost'); b.textContent = read[i] ? '✓ Learned' : 'Mark as learned'; });
+  const notes = m.notes || [];
+  const basisTip = m.basis !== 'class' ? `<div class="tip">${m.basis === 'mixed' ? 'Some topics here are filled in from standard course knowledge because Classroom had little material on them.' : 'No class files were posted for this module in Google Classroom, so these notes follow the standard HND syllabus topics. Check them against your own lecture notes.'}</div>` : '';
+  const tocHtml = () => notes.map((n, i) => `<button data-go="${i}" class="${read[i] ? 'done' : ''}">${read[i] ? '✓ ' : ''}${esc(n.h)}</button>`).join('');
+  el.innerHTML = `<div class="card"><div class="row"><b>📌 Topics in this module</b><span class="sp"></span><span class="small mute" id="rc">${Object.keys(read).length} of ${notes.length} learned</span></div>
+    <div class="bar"><i id="rbar" style="width:${notes.length ? Object.keys(read).length / notes.length * 100 : 0}%"></i></div>
+    <div class="toc" id="toc" style="margin-top:12px">${tocHtml()}</div>${m.overview ? `<div class="small" style="margin-top:12px">${m.overview}</div>` : ''}</div>${basisTip}` +
+    notes.map((n, i) => `<section class="card notes ${read[i] ? 'learned' : ''}" id="n${i}"><h3>${esc(n.h)}</h3><div class="tw">${n.html}</div>
+    <div class="row" style="margin-top:12px"><button class="btn ${read[i] ? 'ok' : 'ghost'}" data-i="${i}">${read[i] ? '✓ Learned' : '☐ Mark as learned'}</button></div></section>`).join('');
+  const bindToc = () => el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => document.getElementById('n' + b.dataset.go).scrollIntoView({ behavior: 'smooth' }));
+  bindToc();
+  el.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => {
+    const i = b.dataset.i; read[i] ? delete read[i] : (read[i] = 1); save();
+    b.className = 'btn ' + (read[i] ? 'ok' : 'ghost'); b.textContent = read[i] ? '✓ Learned' : '☐ Mark as learned';
+    b.closest('section').classList.toggle('learned', !!read[i]);
+    const n = Object.keys(read).length; $('#rc').textContent = `${n} of ${notes.length} learned`; $('#rbar').style.width = n / notes.length * 100 + '%';
+    $('#toc').innerHTML = tocHtml(); bindToc();
+    if (read[i]) { toast(n === notes.length ? 'All topics learned! Try the flashcards next 🎉' : 'Nice! Marked as learned'); const nxt = document.getElementById('n' + (+i + 1)); if (nxt) setTimeout(() => nxt.scrollIntoView({ behavior: 'smooth' }), 250); }
+  });
 }
 
 // Leitner boxes 0..4: wrong → 0, right → +1. Cards with low boxes come first.
 function paneCards(m, el) {
   const box = S.cards[m.id] = S.cards[m.id] || {};
   const terms = m.terms || [];
-  if (!terms.length) { el.innerHTML = '<div class="card">No flashcards yet.</div>'; return; }
+  if (!terms.length) { el.innerHTML = '<div class="card empty"><b>🃏</b>No flashcards for this module yet.</div>'; return; }
   let order = shuffle(terms.map((_, i) => i)).sort((a, b) => (box[a] || 0) - (box[b] || 0));
-  let k = 0, flipped = false;
+  let k = 0, flipped = false, showAll = false;
   const show = () => {
     const i = order[k], [t, d] = terms[i];
     const known = Object.values(box).filter(b => b >= 3).length;
-    el.innerHTML = `<p class="mute small">Card ${k + 1} of ${order.length} · ${known}/${terms.length} known. Tap the card to flip. Say the answer out loud first!</p>
-      <div class="card flash ${flipped ? 'back' : ''}" id="fc">${flipped ? esc(d) : '<b>' + esc(t) + '</b>'}</div>
-      <div class="row"><button class="btn bad" id="no" ${flipped ? '' : 'disabled'}>✗ Didn't know</button><button class="btn ok" id="yes" ${flipped ? '' : 'disabled'}>✓ Knew it</button><button class="btn ghost" id="list">Show all terms</button></div><div id="all"></div>`;
-    $('#fc').onclick = () => { flipped = !flipped; show(); };
-    const next = ok => { box[i] = ok ? Math.min(4, (box[i] || 0) + 1) : 0; save(); flipped = false; k = (k + 1) % order.length; if (k === 0) order = shuffle(order).sort((a, b) => (box[a] || 0) - (box[b] || 0)); show(); };
+    el.innerHTML = `<div class="hint"><span>💡</span><span>Look at the term and <b>say the meaning out loud</b>, then tap the card to check. Cards you miss come back sooner.</span></div>
+      <div class="qtop"><span>Card ${k + 1} of ${order.length}</span><span>${known} / ${terms.length} known</span></div>
+      <div class="bar"><i style="width:${known / terms.length * 100}%"></i></div>
+      <div class="fwrap"><div class="fcard ${flipped ? 'flip' : ''}" id="fc"><div class="face front">${esc(t)}<small>Tap to see the meaning</small></div><div class="face backf">${esc(d)}<small>Did you know it?</small></div></div></div>
+      <div class="row" style="justify-content:center"><button class="btn bad" id="no" ${flipped ? '' : 'disabled'}>✗ Didn't know</button><button class="btn ok" id="yes" ${flipped ? '' : 'disabled'}>✓ Knew it</button></div>
+      <p class="small mute kbd-tip" style="text-align:center">Keyboard: <span class="kbd">Space</span> flip · <span class="kbd">←</span> didn't know · <span class="kbd">→</span> knew it</p>
+      <div class="row" style="justify-content:center"><button class="btn ghost" id="list">${showAll ? 'Hide list' : '📋 Show all terms as a list'}</button></div><div id="all"></div>`;
+    const flip = () => { flipped = !flipped; $('#fc').classList.toggle('flip', flipped); $('#no').disabled = $('#yes').disabled = !flipped; };
+    $('#fc').onclick = flip;
+    const next = ok => { box[i] = ok ? Math.min(4, (box[i] || 0) + 1) : 0; save(); flipped = false; k = (k + 1) % order.length; if (k === 0) { order = shuffle(order).sort((a, b) => (box[a] || 0) - (box[b] || 0)); toast('Round finished — starting again with the hardest cards'); } show(); };
     $('#yes').onclick = () => next(true); $('#no').onclick = () => next(false);
-    $('#list').onclick = () => { $('#all').innerHTML = `<div class="card">${terms.map(([t, d], j) => `<div class="term"><b>${esc(t)}</b><span>${esc(d)} ${(box[j] || 0) >= 3 ? '<span class="pill ok">known</span>' : ''}</span></div>`).join('')}</div>`; };
+    keyHandler = e => { if (e.key === ' ') { e.preventDefault(); flip(); } else if (flipped && e.key === 'ArrowRight') next(true); else if (flipped && e.key === 'ArrowLeft') next(false); };
+    const list = () => { $('#all').innerHTML = showAll ? `<div class="card">${terms.map(([t, d], j) => `<div class="term"><b>${esc(t)}</b><span>${esc(d)} ${(box[j] || 0) >= 3 ? '<span class="pill ok">known</span>' : ''}</span></div>`).join('')}</div>` : ''; };
+    $('#list').onclick = () => { showAll = !showAll; $('#list').textContent = showAll ? 'Hide list' : '📋 Show all terms as a list'; list(); };
+    list();
   };
   show();
 }
 
 function paneQuiz(m, el, onlyIdx) {
   const all = m.mcq || [];
-  if (!all.length) { el.innerHTML = '<div class="card">No quiz questions yet.</div>'; return; }
+  if (!all.length) { el.innerHTML = '<div class="card empty"><b>✅</b>No quiz questions for this module yet.</div>'; return; }
   const pool = onlyIdx || shuffle(all.map((_, i) => i)).slice(0, Math.min(15, all.length));
   let k = 0, score = 0;
   const mist = S.mistakes[m.id] = S.mistakes[m.id] || {};
   const show = () => {
     if (k >= pool.length) {
+      keyHandler = null;
       const pct = Math.round(score / pool.length * 100); const q = S.quiz[m.id] = S.quiz[m.id] || {};
       if (!onlyIdx) { q.best = Math.max(q.best || 0, pct); q.last = pct; save(); }
-      el.innerHTML = `<div class="card"><div class="big">${pct}%</div><p>${score} / ${pool.length} correct. ${pct >= 80 ? 'Great — you are exam-ready on these.' : 'Wrong answers were saved to your mistake bank.'}</p><div class="row"><button class="btn" id="again">New quiz</button></div></div>`;
-      $('#again').onclick = () => paneQuiz(m, el); return;
+      el.innerHTML = `<div class="card result"><div style="font-size:44px">${pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '💪'}</div><div class="big">${pct}%</div><p>${score} of ${pool.length} correct. ${pct >= 80 ? 'Great — you are exam-ready on these.' : 'Wrong answers were saved to your mistake bank so you can retry them.'}</p>
+        <div class="row" style="justify-content:center"><button class="btn" id="again">🔄 New quiz</button>${Object.keys(mist).length ? '<a class="btn ghost" href="#mistakes">Review mistakes</a>' : ''}</div></div>`;
+      $('#again').onclick = () => { const left = Object.keys(mist).map(Number); paneQuiz(m, el, onlyIdx && left.length ? left : undefined); }; return;
     }
     const i = pool[k], [q, opts, ans, why] = all[i];
     const order = shuffle(opts.map((_, j) => j));
-    el.innerHTML = `<p class="mute small">Question ${k + 1} of ${pool.length} · score ${score}</p><div class="card"><b>${esc(q)}</b><div id="opts">${order.map(j => `<button class="opt" data-j="${j}">${esc(opts[j])}</button>`).join('')}</div><div id="fb"></div></div>`;
-    el.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    el.innerHTML = `${k === 0 && !onlyIdx ? `<div class="hint"><span>💡</span><span>${pool.length} random questions. You can answer with keys <b>1–4</b>. Wrong answers go to your <b>mistake bank</b>.</span></div>` : ''}
+      <div class="qtop"><span>Question ${k + 1} of ${pool.length}</span><span>Score ${score}</span></div><div class="bar"><i style="width:${k / pool.length * 100}%"></i></div>
+      <div class="card"><div class="qq">${esc(q)}</div><div id="opts">${order.map((j, n) => `<button class="opt" data-j="${j}"><i>${'ABCD'[n] || n + 1}</i><span>${esc(opts[j])}</span></button>`).join('')}</div><div id="fb"></div></div>`;
+    const pick = b => {
+      if (b.disabled) return;
       const j = +b.dataset.j, ok = j === ans;
       el.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.j === ans) x.classList.add('right'); });
       if (!ok) { b.classList.add('wrong'); mist[i] = 1; } else { score++; delete mist[i]; }
       save();
-      $('#fb').innerHTML = `${why ? `<div class="why">${esc(why)}</div>` : ''}<div class="row" style="margin-top:10px"><button class="btn" id="nx">Next →</button></div>`;
-      $('#nx').onclick = () => { k++; show(); };
-    });
+      $('#fb').innerHTML = `<div class="why">${ok ? '✅ <b>Correct!</b>' : '❌ <b>Not quite.</b> The right answer is highlighted in green.'} ${why ? esc(why) : ''}</div><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" id="nx">${k + 1 < pool.length ? 'Next question →' : 'See my score'}</button></div>`;
+      $('#nx').onclick = () => { k++; show(); }; $('#nx').focus({ preventScroll: true });
+      keyHandler = e => { if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); k++; show(); } };
+    };
+    el.querySelectorAll('.opt').forEach(b => b.onclick = () => pick(b));
+    keyHandler = e => { const n = parseInt(e.key, 10); const bs = el.querySelectorAll('.opt'); if (n >= 1 && n <= bs.length) pick(bs[n - 1]); };
   };
   show();
 }
@@ -169,26 +250,32 @@ function paneQuiz(m, el, onlyIdx) {
 function paneExam(m, el) {
   const done = S.exam[m.id] = S.exam[m.id] || {};
   const qs = m.exam_q || [];
-  el.innerHTML = `<p class="mute small">Write your answer first (or say it out loud), then reveal the model answer and rate yourself. Answers are structured the way markers expect: define → explain → example.</p>` +
-    qs.map((q, i) => `<div class="card"><span class="marks">${q.m ? q.m + ' marks' : ''}</span><b>${i + 1}. ${esc(q.q)}</b>
-      <textarea placeholder="Your answer… (saved on this device)" data-i="${i}">${esc((done[i] || {}).txt || '')}</textarea>
-      <div class="row" style="margin-top:6px"><button class="btn ghost" data-show="${i}">Show model answer</button>${done[i] && done[i].r ? `<span class="pill ${done[i].r === 'good' ? 'ok' : done[i].r === 'ok' ? 'warn' : 'bad'}">${done[i].r === 'good' ? 'nailed it' : done[i].r === 'ok' ? 'partly' : 'need work'}</span>` : ''}</div>
+  if (!qs.length) { el.innerHTML = '<div class="card empty"><b>✍️</b>No exam questions for this module yet.</div>'; return; }
+  const rated = qs.filter((_, i) => (done[i] || {}).r).length;
+  const lab = { good: ['ok', '✓ Nailed it'], ok: ['warn', '~ Partly'], bad: ['bad', '✗ Need work'] };
+  el.innerHTML = `<div class="hint"><span>💡</span><span>Write your answer (or say it out loud), then tap <b>Show model answer</b> and rate yourself. Answers follow the marker's pattern: <b>define → explain → example</b>.</span></div>
+    <div class="qtop"><span>${rated} of ${qs.length} practised</span></div><div class="bar"><i style="width:${rated / qs.length * 100}%"></i></div>` +
+    qs.map((q, i) => `<div class="card" id="q${i}">${q.m ? `<span class="pill grey marks">${q.m} marks</span>` : ''}<b>${i + 1}. ${esc(q.q)}</b>
+      <textarea placeholder="Type your answer here… (saved on this device)" data-i="${i}">${esc((done[i] || {}).txt || '')}</textarea>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" data-show="${i}">👁 Show model answer</button>${done[i] && done[i].r ? `<span class="pill ${lab[done[i].r][0]}">${lab[done[i].r][1]}</span>` : ''}</div>
       <div id="a${i}"></div></div>`).join('');
   el.querySelectorAll('textarea').forEach(t => t.oninput = () => { const i = t.dataset.i; done[i] = Object.assign(done[i] || {}, { txt: t.value }); save(); });
   el.querySelectorAll('[data-show]').forEach(b => b.onclick = () => {
-    const i = b.dataset.show;
-    $('#a' + i).innerHTML = `<div class="ans">${qs[i].a}</div><div class="row" style="margin-top:8px"><span class="small mute">How did you do?</span><button class="btn ok" data-r="good">Nailed it</button><button class="btn ghost" data-r="ok">Partly</button><button class="btn bad" data-r="bad">Need work</button></div>`;
-    $('#a' + i).querySelectorAll('[data-r]').forEach(r => r.onclick = () => { done[i] = Object.assign(done[i] || {}, { r: r.dataset.r }); save(); toast('Saved'); paneExam(m, el); setTimeout(() => document.getElementById('a' + i)?.scrollIntoView({ block: 'center' }), 0); });
+    const i = b.dataset.show, box = $('#a' + i);
+    if (box.innerHTML) { box.innerHTML = ''; b.textContent = '👁 Show model answer'; return; }
+    b.textContent = '🙈 Hide model answer';
+    box.innerHTML = `<div class="ans">${qs[i].a}</div><div class="row" style="margin-top:10px"><span class="small mute">How did you do?</span><button class="btn ok" data-r="good">✓ Nailed it</button><button class="btn ghost" data-r="ok">~ Partly</button><button class="btn bad" data-r="bad">✗ Need work</button></div>`;
+    box.querySelectorAll('[data-r]').forEach(r => r.onclick = () => { done[i] = Object.assign(done[i] || {}, { r: r.dataset.r }); save(); toast('Saved'); paneExam(m, el); setTimeout(() => document.getElementById('q' + i)?.scrollIntoView({ block: 'start' }), 0); });
   });
 }
 
 function panePaper(m, el) {
   const p = m.paper;
-  el.innerHTML = `<div class="card"><b>${esc(p.title)}</b><p class="mute small">${esc(p.rules)}</p>
-    <div class="row"><button class="btn" id="mock">Start timed mock (${p.minutes || 180} min)</button><span class="timer" id="tm"></span></div></div>` +
-    p.questions.map((q, i) => `<div class="card"><b>Q${i + 1}.</b> ${q.q}${q.a ? `<div class="row" style="margin-top:6px"><button class="btn ghost" data-pa="${i}">Answer guide</button></div><div id="pa${i}"></div>` : ''}</div>`).join('') +
+  el.innerHTML = `<div class="card"><b>📝 ${esc(p.title)}</b><p class="mute small">${esc(p.rules)}</p>
+    <div class="row"><button class="btn" id="mock">⏱ Start timed mock (${p.minutes || 180} min)</button><span class="timer" id="tm"></span></div></div>` +
+    p.questions.map((q, i) => `<div class="card"><b>Q${i + 1}.</b> ${q.q}${q.a ? `<div class="row" style="margin-top:10px"><button class="btn ghost" data-pa="${i}">💡 Answer guide</button></div><div id="pa${i}"></div>` : ''}</div>`).join('') +
     (p.note ? `<div class="tip">${p.note}</div>` : '');
-  el.querySelectorAll('[data-pa]').forEach(b => b.onclick = () => { $('#pa' + b.dataset.pa).innerHTML = `<div class="ans">${p.questions[b.dataset.pa].a}</div>`; });
+  el.querySelectorAll('[data-pa]').forEach(b => b.onclick = () => { const x = $('#pa' + b.dataset.pa); const open = !x.innerHTML; x.innerHTML = open ? `<div class="ans">${p.questions[b.dataset.pa].a}</div>` : ''; b.textContent = open ? '🙈 Hide guide' : '💡 Answer guide'; });
   $('#mock').onclick = () => {
     let s = (p.minutes || 180) * 60; clearInterval(window.__mt);
     window.__mt = setInterval(() => { s--; const t = $('#tm'); if (!t) return clearInterval(window.__mt); t.textContent = `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')} left`; if (s <= 0) { clearInterval(window.__mt); toast('Time up — pens down!'); } }, 1000);
@@ -197,29 +284,42 @@ function panePaper(m, el) {
 }
 
 function paneFiles(m, el) {
-  el.innerHTML = `<div class="card src"><p class="mute small">Original files downloaded from Google Classroom (saved in Downloads › Exam Materials). Click to open.</p>
-    ${(m.files || []).length ? (location.protocol === 'file:' ? '' : '<p class="tip">Online version: these files are on your laptop (Downloads › Exam Materials) – open the app from index.html on the laptop to click them.</p>') + `<ul>${m.files.map(f => location.protocol === 'file:' ? `<li><a href="${MATERIALS_ROOT}${f.split('/').map(encodeURIComponent).join('/')}" target="_blank">${esc(f.split('/').pop())}</a></li>` : `<li>${esc(f.split('/').pop())}</li>`).join('')}</ul>` : '<p>No files were posted for this module in Classroom.</p>'}</div>`;
+  const local = location.protocol === 'file:';
+  el.innerHTML = `<div class="card src"><b>📁 Original class files</b><p class="mute small">Downloaded from Google Classroom into Downloads › Exam Materials.</p>
+    ${(m.files || []).length ? (local ? '' : '<div class="tip">These files are saved on your laptop. To open them with one click, open the app from <b>index.html</b> on the laptop.</div>') + `<ul>${m.files.map(f => local ? `<li><a href="${MATERIALS_ROOT}${f.split('/').map(encodeURIComponent).join('/')}" target="_blank">📄 ${esc(f.split('/').pop())}</a></li>` : `<li>📄 ${esc(f.split('/').pop())}</li>`).join('')}</ul>` : '<p>No files were posted for this module in Classroom.</p>'}</div>`;
 }
 
 // ---- MISTAKES ----
 function renderMistakes() {
   const list = MODS.filter(m => Object.keys(S.mistakes[m.id] || {}).length);
-  view.innerHTML = `<h1>Mistake bank</h1><p class="mute">Questions you answered wrong. Get them right to clear them.</p>` +
-    (list.length ? list.map(m => `<div class="card"><b>${esc(m.title)}</b> — ${Object.keys(S.mistakes[m.id]).length} question(s) <button class="btn" style="float:right" data-m="${m.id}">Retry</button></div>`).join('') + '<div id="pane"></div>' : '<div class="card">Nothing here. 🎉</div>');
-  view.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const m = byId(b.dataset.m); paneQuiz(m, $('#pane'), Object.keys(S.mistakes[m.id]).map(Number)); $('#pane').scrollIntoView(); });
+  view.innerHTML = `<h1>🔁 Mistake bank</h1><p class="mute">Every quiz question you got wrong is kept here. Answer it correctly to clear it.</p>` +
+    (list.length ? `<div class="grid">${list.map(m => `<div class="card mod" data-m="${m.id}"><div class="mhead">${ico(m)}<div><div class="t">${esc(m.title)}</div><div class="date">${Object.keys(S.mistakes[m.id]).length} question(s) to fix</div></div></div><div class="foot"><span></span><span class="btn soft" style="padding:6px 12px">Retry →</span></div></div>`).join('')}</div><div id="pane"></div>`
+      : '<div class="card empty"><b>🎉</b>No mistakes saved. Take a quiz in any module — anything you get wrong will appear here.</div>');
+  view.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const m = byId(b.dataset.m); $('#pane').innerHTML = `<h2>${esc(m.title)}</h2><div id="mq"></div>`; paneQuiz(m, $('#mq'), Object.keys(S.mistakes[m.id]).map(Number)); $('#pane').scrollIntoView({ behavior: 'smooth' }); });
 }
 
 // ---- SEARCH ----
 function renderSearch(q) {
+  if (q.length < 2) {
+    view.innerHTML = `<h1>🔍 Search</h1><p class="mute">Type in the search box at the top to search notes, key terms, quiz and exam questions across all 14 modules.</p>
+      <div class="card"><b>Try:</b><div class="toc" style="margin-top:8px">${['aperture', 'three-point lighting', 'copyright', 'risk assessment', 'storyboard', 'microphone', 'colour grading', 'leadership'].map(t => `<button data-t="${t}">${t}</button>`).join('')}</div></div>`;
+    view.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { sIn.value = b.dataset.t; sClr.style.display = 'block'; searchQ = b.dataset.t; renderSearch(searchQ); });
+    return;
+  }
   const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-  const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
   const hits = [];
+  const snip = (t, j) => (j > 70 ? '…' : '') + t.slice(Math.max(0, j - 70), j + 140) + (j + 140 < t.length ? '…' : '');
   MODS.forEach(m => {
-    (m.notes || []).forEach((n, i) => { const t = strip(n.h + ' ' + n.html); const j = t.search(rx); if (j >= 0) hits.push({ m, where: n.h, link: `m-${m.id}-notes`, snip: t.slice(Math.max(0, j - 70), j + 130) }); });
-    (m.terms || []).forEach(([t, d]) => { if (rx.test(t + ' ' + d)) hits.push({ m, where: 'Key term: ' + t, link: `m-${m.id}-cards`, snip: d }); });
+    (m.notes || []).forEach(n => { const t = strip(n.h + ' — ' + n.html); const j = t.search(rx); if (j >= 0) hits.push({ m, kind: '📖 Notes', where: n.h, link: `m-${m.id}-notes`, snip: snip(t, j) }); });
+    (m.terms || []).forEach(([t, d]) => { if (rx.test(t + ' ' + d)) hits.push({ m, kind: '🃏 Key term', where: t, link: `m-${m.id}-cards`, snip: d }); });
+    (m.exam_q || []).forEach(e => { if (rx.test(e.q)) hits.push({ m, kind: '✍️ Exam question', where: '', link: `m-${m.id}-examq`, snip: e.q }); });
+    (m.mcq || []).forEach(([qq]) => { if (rx.test(qq)) hits.push({ m, kind: '✅ Quiz', where: '', link: `m-${m.id}-quiz`, snip: qq }); });
   });
   const hl = s => esc(s).replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig'), x => `<mark>${x}</mark>`);
-  view.innerHTML = `<h1>Search: “${esc(q)}”</h1><p class="mute">${hits.length} result(s)</p>` + hits.slice(0, 80).map(h => `<div class="card mod" onclick="location.hash='${h.link}'"><div class="small mute">${esc(h.m.title)} › ${esc(h.where)}</div><div>…${hl(h.snip)}…</div></div>`).join('');
+  view.innerHTML = `<h1>🔍 “${esc(q)}”</h1><p class="mute">${hits.length} result${hits.length === 1 ? '' : 's'}${hits.length > 80 ? ' (showing the first 80)' : ''}</p>` +
+    (hits.length ? hits.slice(0, 80).map(h => `<a class="card mod" href="#${h.link}" style="margin:10px 0"><div class="row small"><span class="pill">${h.kind}</span><span class="mute">${esc(h.m.title)}${h.where ? ' › ' + esc(h.where) : ''}</span></div><div>${hl(h.snip)}</div></a>`).join('')
+      : '<div class="card empty"><b>🤔</b>No matches. Try a shorter or different word.</div>');
 }
 
 render();
