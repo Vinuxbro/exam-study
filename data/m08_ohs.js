@@ -1,6 +1,6 @@
 M({
 id:'ohs', code:'Foundation – OHS', title:'Occupational Health & Safety (OHS)', lecturer:'Mr. V. S. Imbulpitiya', basis:'mixed',
-overview:`<b>Covers:</b> what OHS is and why it matters, employer &amp; employee duties, ethics of safety, hazards &amp; risk assessment, hierarchy of control, PPE, emergency planning (you had an Emergency Plan template), safety on film/TV sets, and Sri Lankan legislation – <b>Shop &amp; Office Employees Act</b> and <b>Workmen's Compensation Ordinance</b> (your legislation assessment). All figures for the two laws below were checked against the act PDFs from your class (section numbers given).`,
+overview:`<b>New: sections 12–15 come from your handwritten class notes ("OHS") – ergonomics, diversity &amp; the workplace, the six types of health hazard, safety signs, workstation set-up and camera/lighting safety.</b> <b>Covers:</b> what OHS is and why it matters, employer &amp; employee duties, ethics of safety, hazards &amp; risk assessment, hierarchy of control, PPE, emergency planning (you had an Emergency Plan template), safety on film/TV sets, and Sri Lankan legislation – <b>Shop &amp; Office Employees Act</b> and <b>Workmen's Compensation Ordinance</b> (your legislation assessment). All figures for the two laws below were checked against the act PDFs from your class (section numbers given).`,
 notes:[
 {h:'1. What is OHS & why is it important?', html:`<ul><li><b>OHS</b> = the discipline concerned with protecting the <b>safety, health and welfare</b> of people at work (and others affected by work).</li>
 <li><b>Health</b> = physical, mental &amp; social well-being (not just absence of disease). <b>Safety</b> = freedom from unacceptable risk of harm.</li>
@@ -69,7 +69,34 @@ notes:[
 {h:'10. Other Sri Lankan OHS laws', html:`<ul><li><b>Factories Ordinance No. 45 of 1942</b> – health, safety &amp; welfare in factories (machinery guarding, ventilation, sanitation, first aid).</li>
 <li>Maternity Benefits Ordinance; Employment of Women, Young Persons and Children Act; Wages Boards Ordinance.</li>
 <li><b>National Institute of Occupational Safety &amp; Health (NIOSH)</b>; Department of Labour – Industrial Safety Division.</li>
-<li>International: ILO conventions, ISO 45001 (OHS management systems).</li></ul>`}
+<li>International: ILO conventions, ISO 45001 (OHS management systems).</li></ul>`},
+{h:'12. Class notes – ergonomics, OSH & diversity', html:`<p><b>Ergonomics</b> = designing the work environment, tools and tasks to <b>fit the worker</b>, reducing <b>injuries, strain and fatigue</b>. e.g. an adjustable chair and monitor at eye level prevent back pain.</p>
+<p><b>5 objectives:</b> improve comfort · increase safety · enhance efficiency · reduce physical strain · boost productivity.</p>
+<p><b>Benefits – employee:</b> job satisfaction, fewer injuries, comfort, focus. <b>Employer:</b> productivity, quality, lower costs (medical, claims, turnover), positive environment. e.g. TV editing room; TV studio – fire exits, proper wiring, secure camera set-up.</p>
+<p><b>OSH</b> = ensuring the <b>safety, health and welfare of people at work</b> – safe environment, preventing accidents, reducing risk, proper equipment use, following laws.</p>
+<p><b>Benefits of health organisations</b> (e.g. WHO): promote public health · medical services · awareness · research · workplace safety standards.</p>
+<p><b>Aspects of diversity:</b> 1 <b>culture &amp; ethnicity</b> (crew from different communities) · 2 <b>gender</b> (women as directors and DOPs) · 3 <b>age</b> (young editor's tech skills + senior editor's experience) · 4 <b>education &amp; skill</b> · 5 <b>mother tongue &amp; language</b>.</p>
+<p><b>Workplace</b> = where employees do their duties: physical environment · employees · equipment · work activity · rules &amp; safety · teamwork &amp; communication.</p>`},
+{h:'13. Class notes – six types of health hazard', html:`<p><b>Health hazard</b> = any condition, substance or activity at work that can cause <b>illness, injury or harm</b>. Effects: injuries, long-term illness, mental-health problems, lower efficiency, absenteeism, financial loss.</p>
+<table><tr><th>Type</th><th>Meaning</th><th>AV example</th></tr>
+<tr><td><b>1 Physical</b></td><td>Noise, heat, lighting. Control: redesign, training, less exposure, PPE (hard hat, earplugs, glasses)</td><td>Loud speakers on a TV set → hearing problems</td></tr>
+<tr><td><b>2 Chemical</b></td><td>Gas, liquid, solid or vapour – chemicals, fumes, smoke; acids, toxic, explosive, sensitisers</td><td>Makeup and SFX chemicals</td></tr>
+<tr><td><b>3 Biological</b></td><td>Bacteria, viruses, mould, animal waste</td><td>Crowded studio spreads infections</td></tr>
+<tr><td><b>4 Ergonomic</b></td><td>Repetitive motion, awkward/static posture, heavy lifting, vibration, poor set-up</td><td>Camera operator carrying a heavy camera → back pain</td></tr>
+<tr><td><b>5 Psychological</b></td><td>Pressure, long hours, deadlines, low control, poor support</td><td>Editor working all night for a deadline</td></tr>
+<tr><td><b>6 Electrical</b></td><td>Shock, burns, arc blast – overloaded circuits, exposed or wet wiring</td><td>Overloaded cable on a TV set</td></tr></table>
+<p><b>Health effects of noise:</b> hearing loss · headaches · stress · annoyance · hypertension · cardiovascular effects.</p>`},
+{h:'14. Class notes – safety signs', html:`<p><b>Text signs</b> – written signs that warn, inform or guide (No Smoking · Danger – High Voltage · Wear Safety Helmet · Emergency Exit); placed at entrances, machines, sites, offices.</p>
+<table><tr><th>Sign</th><th>Purpose</th><th>Look</th><th>Examples</th></tr>
+<tr><td><b>Prohibition</b></td><td>What you must NOT do</td><td><b>Red circle with diagonal red line</b>, black symbol on white</td><td>No Smoking, No Entry</td></tr>
+<tr><td><b>Mandatory</b></td><td>Required action</td><td><b>White pictogram on a blue circle</b></td><td>Wear PPE, hygiene procedures</td></tr>
+<tr><td><b>Regulatory (traffic)</b></td><td>What road users must/must not do; <b>legally enforceable</b></td><td>Red, white, black; circular</td><td>Stop, No Entry</td></tr></table>`},
+{h:'15. Class notes – workstation, camera & lighting safety', html:`<p><b>Workstation:</b> sit back fully (lower-back support) · feet flat (footrest) · hips slightly above knees · elbows close, shoulders relaxed · <b>top of the monitor at eye level</b> · screen about an <b>arm's length</b> away · elbows ~90°, wrists straight · mouse next to the keyboard.</p>
+<p><b>Camera safety</b> – camera body, tripod, lenses, monitor and power cables, extension cords. Prevents accidents, protects equipment, avoids delays.</p>
+<ul><li><b>Taping on set:</b> <b>gaffer tape</b> (strong, non-slip, easy to remove) · <b>electrical tape</b> (insulation) · <b>cloth tape</b> (temporary) · <b>warning tape</b> (mark danger areas).</li>
+<li><b>Protect the camera:</b> stable surface · lock tripod legs · sandbags · clear walkways · away from edges · label cables.</li>
+<li><b>Mistakes:</b> low-quality tape, loose edges, taping over damaged cables.</li></ul>
+<p><b>Lighting safety</b> – LED and tungsten lights, softboxes, reflectors, stands, extension cables: prevent electric shock and fire, protect crew and equipment.</p>`}
 ],
 terms:[
 ['OHS','Protecting the safety, health and welfare of people at work.'],
@@ -96,7 +123,13 @@ terms:[
 ['Workmen\'s Compensation Ordinance','1934 law – employer compensates work-related accidents.'],
 ['"Arising out of and in the course of employment"','Test for employer liability for an injury.'],
 ['Factories Ordinance','1942 law on safety, health and welfare in factories.'],
-['ISO 45001','International OHS management system standard.']
+['ISO 45001','International OHS management system standard.'],
+['Ergonomics','Designing work, tools and workplaces to fit the worker.'],
+['Health hazard','Condition, substance or activity at work that can cause illness or injury.'],
+['Psychological hazard','Work pressure, long hours, deadlines causing mental-health harm.'],
+['Prohibition sign','Red circle with diagonal line – forbids an action.'],
+['Mandatory sign','White pictogram on blue circle – required action.'],
+['Gaffer tape','Strong, non-slip, easily removed tape for securing cables on set.']
 ],
 mcq:[
 ['A wet floor in the studio is a:',['Hazard','Risk','Control','Accident'],0,''],
@@ -124,7 +157,14 @@ mcq:[
 ['Under the Ordinance, the claim for compensation must be made within:',['2 years','6 months','1 month','10 years'],0,'Section 16.'],
 ['The employer must report a serious accident to the Commissioner within:',['14 days','3 days','6 months','1 year'],0,'Section 57 – if death or 7 days\' absence.'],
 ['Temporary disablement compensation is paid as:',['Half-monthly payments','One lump sum only','Daily cash','Free holidays'],0,''],
-['Who must report hazards they see?',['Employees','Only managers','Only visitors','Nobody'],0,'']
+['Who must report hazards they see?',['Employees','Only managers','Only visitors','Nobody'],0,''],
+['Designing work to fit the worker is:',['Ergonomics','Economics','Hygiene','Risk transfer'],0,''],
+['A camera operator\'s back pain from carrying heavy gear is a(n):',['Ergonomic hazard','Chemical hazard','Biological hazard','Electrical hazard'],0,''],
+['An editor working all night for a deadline faces a:',['Psychological hazard','Physical hazard','Chemical hazard','Biological hazard'],0,''],
+['A white pictogram on a blue circle is a:',['Mandatory sign','Prohibition sign','Warning sign','Fire sign'],0,''],
+['A red circle with a diagonal line means:',['Prohibition – do not','Mandatory action','Safe condition','Fire equipment'],0,''],
+['The top of a computer monitor should be at:',['Eye level','Chest level','Knee level','Above the head'],0,''],
+['Tape used to mark danger areas on set:',['Warning tape','Gaffer tape','Electrical tape','Cloth tape'],0,'']
 ],
 exam_q:[
 {q:'What is Occupational Health and Safety? Explain why it is important in a TV production environment.',m:10,a:`OHS is the field concerned with protecting the safety, health and welfare of people at work, and others affected by work activities.
@@ -169,7 +209,20 @@ Procedure: notice of the accident as soon as practicable and before leaving the 
 • First aid kits and trained first aiders.
 • Fire-fighting equipment and locations (CO₂ for electrical).
 • Procedures to shut down power/equipment.
-• Training, drills and regular review.`}
+• Training, drills and regular review.`},
+{q:'What is ergonomics? Explain its objectives and how it benefits employees and employers in an AV workplace.',m:10,a:`Ergonomics – designing environment, tools and tasks to fit workers, reducing injury, strain and fatigue.
+Objectives: comfort, safety, efficiency, less strain, productivity.
+Employee: satisfaction, fewer injuries, comfort, focus. Employer: productivity, quality, lower costs, positive environment.
+Examples: adjustable chair & monitor at eye level in an editing suite; feet flat, elbows 90°, mouse near keyboard.`},
+{q:'Explain six types of health hazards with examples from TV/film production.',m:15,a:`Physical – noise, heat, light (loud speakers → hearing loss); control by redesign, training, less exposure, PPE.
+Chemical – fumes, smoke, chemicals (SFX/makeup).
+Biological – viruses, bacteria (crowded studio).
+Ergonomic – repetition, posture, heavy lifting (camera operator back pain).
+Psychological – pressure, long hours, deadlines (editor overnight).
+Electrical – shock, burns from overloaded circuits, exposed/wet wiring.`},
+{q:'Describe prohibition, mandatory and regulatory signs.',m:8,a:`Prohibition – forbids actions; red circle with diagonal line (No Smoking).
+Mandatory – required action; white pictogram on blue circle (Wear PPE).
+Regulatory – traffic signs, legally enforceable; red/white/black circular (Stop, No Entry).`}
 ],
 files:['08 OHS/OHS Part 01.pptx','08 OHS/legislation assessment.pdf','08 OHS/legislation assesment.docx','08 OHS/shop_and_office_employees_2.pdf','08 OHS/workmen_-compensation.pdf','08 OHS/Emergency_Plan_Template.docx']
 });

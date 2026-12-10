@@ -23,14 +23,16 @@ const when = d => d < 0 ? 'Finished' : d === 0 ? 'Today' : d === 1 ? 'Tomorrow' 
 const ICON = { post: '🎞️', audio: '🎧', english: '🗣️', editing: '✂️', broadcast: '📡', ict: '💻', ethics: '⚖️', ohs: '🦺', graphics: '🎨', prodesign: '🏛️', makeup: '💄', direction: '🎬', empm: '📋', avtech: '🎥' };
 const MODS = EXAMS.map((e, i) => { const m = MODULES.find(x => x.id === e.id); return m && Object.assign({}, m, { exam: e, hue: (250 + i * 37) % 360 }); }).filter(Boolean);
 const byId = id => MODS.find(m => m.id === id);
-const SRC = { c: ['ok', '📚 Lecturer\'s materials'], m: ['warn', '📚+🌐 Class topic + general detail'], g: ['grey', '🌐 General knowledge'], p: ['grey', '📝 Past-paper topic · general answer'] };
+const SRC = { c: ['ok', '📚 Lecturer\'s materials'], n: ['ok', '📒 Class notes (from your lectures)'], m: ['warn', '📚+🌐 Class topic + general detail'], g: ['grey', '🌐 General knowledge'], p: ['grey', '📝 Past-paper topic · general answer'] };
 const srcOf = (m, i) => { const s = (window.SOURCES || {})[m.id] || ''; return s.length === 1 ? s : (s[i] || 'g'); };
 const srcPill = (m, i) => { const [c, t] = SRC[srcOf(m, i)]; return `<span class="pill ${c}">${t}</span>`; };
-function srcSummary(m) { const n = (m.notes || []).length, c = { c: 0, m: 0, g: 0, p: 0 }; for (let i = 0; i < n; i++) c[srcOf(m, i)]++; return c; }
+function srcSummary(m) { const n = (m.notes || []).length, c = { c: 0, n: 0, m: 0, g: 0, p: 0 }; for (let i = 0; i < n; i++) c[srcOf(m, i)]++; return c; }
 function srcBadge(m) { const c = srcSummary(m), n = (m.notes || []).length || 1;
   if (c.c === n) return '<span class="pill ok">📚 Lecturer\'s materials</span>';
-  if (c.c + c.m === 0) return '<span class="pill grey">🌐 General knowledge</span>';
-  return c.c / n >= 0.7 ? `<span class="pill ok">📚 Mostly lecturer's materials</span>` : `<span class="pill warn">📚+🌐 Part lecturer, part general</span>`; }
+  if (c.n === n) return '<span class="pill ok">📒 Class notes</span>';
+  if (c.c + c.n === n) return '<span class="pill ok">📚 Lecturer\'s materials + class notes</span>';
+  if (c.c + c.n + c.m === 0) return '<span class="pill grey">🌐 General knowledge</span>';
+  return (c.c + c.n) / n >= 0.7 ? `<span class="pill ok">📚 Mostly lecturer's materials</span>` : `<span class="pill warn">📚+🌐 Part lecturer, part general</span>`; }
 const ico = (m, cls = 'mico') => `<span class="${cls}" style="background:hsl(${m.hue} 85% 94%);color:hsl(${m.hue} 60% 35%)">${ICON[m.id] || '📘'}</span>`;
 
 // ---- progress ----
@@ -172,9 +174,9 @@ function paneNotes(m, el) {
   const read = S.read[m.id] = S.read[m.id] || {};
   const notes = m.notes || [];
   const sc = srcSummary(m);
-  const basisTip = `<div class="card src-key"><b>Where these notes come from</b><div class="row" style="margin-top:8px">${['c', 'm', 'g', 'p'].filter(k => sc[k]).map(k => `${SRC[k][1].replace(/^(\S+) /, `<span class="pill ${SRC[k][0]}">$1 `) + '</span>'}<span class="small mute" style="margin-right:12px">${sc[k]} topic${sc[k] > 1 ? 's' : ''}</span>`).join('')}</div>
-    <p class="small mute" style="margin:8px 0 0">${sc.c + sc.m === 0 ? 'No class files were posted for this module in Google Classroom, so every topic follows the standard HND syllabus. Check against your own lecture notes.' : '<b>Lecturer\'s materials</b> = taken from the files your lecturer posted in Google Classroom (see the Files tab). <b>General knowledge</b> = standard course content added because Classroom had nothing on that topic — check it against your own lecture notes.'}</p></div>`;
-  const tocHtml = () => notes.map((n, i) => `<button data-go="${i}" class="${read[i] ? 'done' : ''}" title="${SRC[srcOf(m, i)][1]}">${read[i] ? '✓ ' : ''}${esc(n.h)}${srcOf(m, i) === 'c' ? '' : ' <span class="mute">🌐</span>'}</button>`).join('');
+  const basisTip = `<div class="card src-key"><b>Where these notes come from</b><div class="row" style="margin-top:8px">${['c', 'n', 'm', 'g', 'p'].filter(k => sc[k]).map(k => `${SRC[k][1].replace(/^(\S+) /, `<span class="pill ${SRC[k][0]}">$1 `) + '</span>'}<span class="small mute" style="margin-right:12px">${sc[k]} topic${sc[k] > 1 ? 's' : ''}</span>`).join('')}</div>
+    <p class="small mute" style="margin:8px 0 0">${sc.c + sc.n + sc.m === 0 ? 'No class files were posted for this module in Google Classroom, so every topic follows the standard HND syllabus. Check against your own lecture notes.' : '<b>Lecturer\'s materials</b> = taken from the files your lecturer posted in Google Classroom (see the Files tab). <b>Class notes</b> = from your own handwritten lecture notes. <b>General knowledge</b> = standard course content added because Classroom had nothing on that topic — check it against your own lecture notes.'}</p></div>`;
+  const tocHtml = () => notes.map((n, i) => `<button data-go="${i}" class="${read[i] ? 'done' : ''}" title="${SRC[srcOf(m, i)][1]}">${read[i] ? '✓ ' : ''}${esc(n.h)}${'cn'.includes(srcOf(m, i)) ? '' : ' <span class="mute">🌐</span>'}</button>`).join('');
   el.innerHTML = `<div class="card"><div class="row"><b>📌 Topics in this module</b><span class="sp"></span><span class="small mute" id="rc">${Object.keys(read).length} of ${notes.length} learned</span></div>
     <div class="bar"><i id="rbar" style="width:${notes.length ? Object.keys(read).length / notes.length * 100 : 0}%"></i></div>
     <div class="toc" id="toc" style="margin-top:12px">${tocHtml()}</div>${m.overview ? `<div class="small" style="margin-top:12px">${m.overview}</div>` : ''}</div>${basisTip}` +

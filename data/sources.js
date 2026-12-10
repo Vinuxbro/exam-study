@@ -1,19 +1,19 @@
 // Where each short-note section came from, in order.
-// c = lecturer's Classroom materials, m = class topic with extra general detail,
-// g = general knowledge (no class material on it), p = past-paper topic answered from general knowledge.
+// c = lecturer's Classroom/typed materials, n = your handwritten class notes,
+// m = class topic with extra general detail, g = general knowledge, p = past-paper topic answered from general knowledge.
 window.SOURCES = {
-  post:      'ccccccccc',
-  audio:     'cccccccccc',
+  post:      'cccccccccnnnnn',
+  audio:     'ccccccccccnnn',
   english:   'g',
-  editing:   'ccccccccccc',
+  editing:   'cccccccccccnnnnn',
   broadcast: 'ccccccccccc',
   ict:       'ccccmc',
-  ethics:    'gmmmgg',
-  ohs:       'cccgggccccm',
-  graphics:  'g',
-  prodesign: 'g',
-  makeup:    'cccccmccc',
-  direction: 'gggggmgg',
+  ethics:    'nnnnnnnnnnnnmg',
+  ohs:       'cccgggccccmnnnn',
+  graphics:  'ccccccccccccccccnngm',
+  prodesign: 'nnnnnnnnnggg',
+  makeup:    'cccccmcccnnnnn',
+  direction: 'nnnnnnngggg',
   empm:      'ccccmmmcccppp',
   avtech:    'g'
 };

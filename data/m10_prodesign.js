@@ -1,103 +1,146 @@
 M({
-id:'prodesign', code:'Basics of Production Design', title:'Basics of Production Design', lecturer:'', basis:'general',
-overview:`No class files were in Classroom for this module. Notes cover the standard syllabus: the art department and the production designer's role, the design process (script breakdown → research → mood boards → sketches → floor plans → build → dress), sets &amp; locations, props, colour palette, period design, and budgeting.`,
+id:'prodesign', code:'Basics of Production Design', title:'Basics of Production Design', lecturer:'', basis:'mixed',
+overview:`<b>Updated from your handwritten class notes ("production design 5 ii").</b> Sections 1–9 follow the class notes: the production designer's duties (with the film examples used in class), mood boards, PD vs art director, floor plans, mise-en-scène, German Expressionism and the elements of production design. The last page of the notes lists the revision topics: <b>script breakdown, mood board, colour palette, floor plan, art director, production designer, storyboard, props, set design, television art director</b>. Sections 10–12 are general extras.`,
 notes:[
-{h:'1. What is production design?', html:`<ul><li><b>Production design</b> = creating the overall <b>visual look</b> of a film/TV programme – sets, locations, props, colours, textures, and how costumes, makeup and lighting fit together – to support the story, characters, period and mood.</li>
-<li>The <b>Production Designer</b> heads the <b>art department</b> and works closely with the <b>director</b> and <b>director of photography (DoP)</b>.</li>
-<li>Good design is often "invisible" – it feels real and serves the story (mise-en-scène).</li></ul>`},
-{h:'2. The art department', html:`<table><tr><th>Role</th><th>Job</th></tr>
+{h:'1. Who is the production designer?', html:`<ul><li>The production designer (PD) is the <b>"visual architect" of a film</b> and the <b>head of the Art Department</b>.</li>
+<li>Responsible for <b>everything visual the audience can see</b> – the entire visual side.</li></ul>
+<p><b>Duties &amp; responsibilities (class list):</b></p><ol><li>Visual concept</li><li>Set design</li><li>Location scouting</li><li>Managing props</li><li>Managing the budget</li></ol><p>…plus collaboration and team leadership.</p>`},
+{h:'2. The PD\'s five duties – with class examples', html:`<table><tr><th>Duty</th><th>What it means</th><th>Class example</th></tr>
+<tr><td><b>1. Visual concept</b></td><td>Turns the written script into a visual concept. Collaborates with the <b>director and DOP</b> on texture, colour palette and mood. Creates a <b>mood board</b> to align the team.</td><td><i>Titanic</i> (1997) – <b>Peter Lamont</b> worked from the original shipbuilders' plans to get the rich and low-class room sizes and halls.</td></tr>
+<tr><td><b>2. Set design</b></td><td>Oversees creation of the physical environment – <b>build in a studio or use a real location</b>. Manages the Art Director and construction coordinator. Sets should reflect the <b>character's psychology</b>.</td><td><i>Parasite</i> (2019) – the rich family's house was not a real home; it was <b>built for the film</b>, with specific angles and glass designed by the PD (Lee Ha-jun).</td></tr>
+<tr><td><b>3. Location scouting</b></td><td>Finds real locations that fit the narrative, the script's <b>time period and social class</b>. Then adjusts props, colour palette and modern details to look historical or futuristic.</td><td><i>Gangs of New York</i> (2002), <i>Little Women</i> (2019).</td></tr>
+<tr><td><b>4. Managing props</b></td><td>Responsible for every prop a character touches. Props are not just background – they <b>show a character's personality without dialogue</b>.</td><td><i>Titanic</i> – silverware, china and crystal stamped with the line's crest; the diamond necklace shows extreme wealth.</td></tr>
+<tr><td><b>5. Managing the budget</b></td><td>Accountable for the art department budget. Balances creative art with reality – <b>time and money</b>; decides what to spend. CGI makes it more complicated.</td><td><i>Avatar</i> (2009) – PD <b>Rick Carter</b> managed a massive team so physical sets and digital environments stayed consistent.</td></tr></table>`},
+{h:'3. Mood board – what & why', html:`<p><b>A mood board is a visual collage</b> of textures, images, colours and text used to define the direction of a creative project. It shows the final output's <b>look and feel</b>.</p>
+<p>Used widely in photography, costume and fashion design, film, SFX makeup, graphic design and advertising. It helps designers organise ideas and present their vision clearly before starting final work.</p>
+<p><b>Purpose:</b> visualise the idea · maintain consistency · communicate the concept · save time and avoid confusion during production.</p>
+<p><b>Key elements:</b></p><ul><li><b>Colour palette</b> – the main colours of the project.</li><li><b>Images &amp; references</b> – photos, illustrations, artwork.</li><li><b>Textures &amp; materials</b> – fabric, paper, metal, digital textures.</li><li><b>Typography</b> – font style that matches the mood.</li><li><b>Mood words</b> – e.g. calm, bold, luxury, raw, minimal.</li></ul>
+<p><b>Types:</b> <b>physical</b> (printed) · <b>digital</b> (software) · <b>concept</b> (focus on mood &amp; emotion) · <b>material</b> (focus on texture &amp; physical materials).</p>
+<p><i>Example – crime documentary:</i> dark colour tones (black, grey, red), low-light photography, rough texture; keywords: tension, reality, mystery.</p>`},
+{h:'4. Importance of the mood board (with examples)', html:`<ol><li><b>Universal communication</b> – translates the director's vision into visuals, so the director, DOP and PD all work towards the same design. <i>Titanic</i>: 1st class = warm, golden light; boiler room = cold and grey.</li>
+<li><b>Establish colour palette &amp; psychology</b> – colours make the audience feel emotion. Deep red and gold suggest power and wealth; dark shadows and icy blue make the Atlantic feel cold.</li>
+<li><b>Accuracy &amp; research</b> – mostly for historical films: references of furniture, clothing and architecture from the period. <i>The King</i> (2019), PD <b>Fiona Crombie</b>: whitewashed walls, dirt and raw texture to show the "heaviness of the crown".</li>
+<li><b>Technical planning (blueprint)</b> – mood board = <b>feeling</b>; sketch = <b>structure</b>. Like a map for the construction crew (windows, walls, doors in the correct place). <i>Titanic</i>'s grand staircase was built strong enough to hold thousands of tonnes of water for the flooding scene.</li>
+<li><b>Budget &amp; time management</b> – in pre-production, mood boards and sketches let you estimate cost, calculate the equipment needed and decide what to spend and save.</li></ol>
+<p><b>Short list:</b> universal communication · colour palette · technical planning · accuracy &amp; reference · team communication · visual guidelines · decision making · creative clarity.</p>
+<p><b>Conclusion:</b> a mood board turns abstract ideas into a clear visual language.</p>`},
+{h:'5. Production designer vs art director', html:`<table><tr><th>Production designer</th><th>Art director</th></tr>
+<tr><td>Head of the art department</td><td>Works under the PD</td></tr>
+<tr><td>Creates the overall visual concept</td><td>Executes and manages that visual concept</td></tr>
+<tr><td>Works closely with the director and DOP</td><td>Works with the set designer and art crew</td></tr>
+<tr><td>Decides style, colour palette and design theme</td><td>Implements designs according to the plan</td></tr>
+<tr><td>Involved in the pre-production stage</td><td>Mainly active during production</td></tr>
+<tr><td>Approves set designs, props and locations</td><td>Supervises set construction and decoration</td></tr>
+<tr><td>Responsible for the final visual look of the film</td><td>Responsible for the daily art department work</td></tr></table>`},
+{h:'6. Floor plan', html:`<p><b>Floor plan</b> = a <b>scaled drawing that shows the layout of a set or location from a top view</b>. It helps the PD plan space, movement and visual composition before the shoot begins.</p>
+<p>It is a technical drawing showing walls, doors, windows, furniture and props, actor movement areas, and camera and lighting positions. Usually created in <b>pre-production</b>, with the director, DOP and art department.</p>
+<p><b>Elements in a floor plan:</b> walls &amp; partitions · doors &amp; windows · furniture &amp; set dressing · camera positions · lighting sources · entry &amp; exit points.</p>
+<p><b>Importance:</b> 1 visualise the set · 2 efficient use of space · 3 plan actor movement · 4 camera placement &amp; angle · 5 lighting arrangement · 6 guide set construction · 7 continuity &amp; consistency.</p>
+<p><b>Use at each stage:</b> <b>pre-production</b> – plan set size &amp; design, save time &amp; budget, avoid last-minute changes; <b>production</b> – guide actors &amp; crew, coordination between departments; <b>post</b> – helps keep visual continuity.</p>
+<p><i>Real example – interior house scene:</i> floor plan shows sofa, table and door positions; camera does a tracking shot; low-key lighting.</p>
+<p><b>Advantages:</b> fewer production errors · better teamwork · saves time &amp; cost · stronger visual storytelling.</p>`},
+{h:'7. Mise-en-scène', html:`<p>French term meaning <b>"placing on stage"</b> – <b>everything that appears in front of the camera</b>. It conveys mood, meaning and character <b>without dialogue</b>.</p>
+<ul><li>Setting / location</li><li>Lighting</li><li>Costume and makeup</li><li>Props</li><li>Actor performance and movement</li><li>Framing and composition</li></ul>`},
+{h:'8. German Expressionism', html:`<ul><li>An influential artistic and cinematic movement in <b>Germany, 1910s–1920s</b>, especially <b>after World War I</b>.</li>
+<li>Focuses on expressing <b>inner emotions, fear, anxiety and psychological conflict</b> rather than showing reality in a natural way.</li>
+<li>Uses distorted visuals, dramatic lighting and symbolic settings – a stylised, exaggerated world.</li>
+<li>Historical background: reflects the fear, trauma and social instability in Germany after WWI; influenced by expressionist painting and theatre.</li></ul>
+<p><b>Key characteristics:</b> 1 distorted sets &amp; architecture (sharp, unnatural buildings = psychological disturbance) · 2 exaggerated acting (strong facial expressions, theatrical movement) · 3 high-contrast lighting (heavy shadow and darkness = mystery, fear) · 4 symbolic props (objects represent ideas/emotions) · 5 unnatural makeup &amp; costume (pale faces, dark eyes, bold design) · 6 themes of madness &amp; fear · 7 stylised visual composition (visuals dominate over dialogue).</p>
+<p><b>Themes:</b> alienation · madness · fear &amp; anxiety · psychological trauma · authority &amp; control.</p>
+<p><b>Techniques:</b> painted shadows on the set · irregular camera angles · heavy makeup · simplified but symbolic settings.</p>
+<p><b>Famous films:</b> <i>The Cabinet of Dr. Caligari</i> (1920) – painted, distorted sets; theme of insanity and control · <i>Destiny</i> (1921) · <i>Waxworks</i> (1924) · <i>Metropolis</i> (1927) – futuristic sets, class conflict, machine dominance.</p>
+<p><b>Influence on modern cinema:</b> film noir (dark lighting, shadow), horror films, psychological thrillers; e.g. <b>Tim Burton</b> uses expressionist visuals. It changed visual storytelling and introduced mood-based cinema.</p>`},
+{h:'9. Elements of production design', html:`<ol><li><b>Set design</b> – creation of the physical space where the scene takes place (buildings, rooms, interiors, backgrounds); brings the mood, place and time of the story.</li>
+<li><b>Props</b> – objects used by actors in a scene (books, weapons, jewellery, phones); support the story and make scenes realistic and believable.</li>
+<li><b>Costume</b> – clothes worn by characters; show personality, social status, profession and time period.</li>
+<li><b>Makeup</b> – enhances the actor's appearance and helps create the character (beauty, age changes, injuries, special looks).</li>
+<li><b>Special effects (SFX)</b> – practical effects created <b>on set</b> during filming: explosions, rain, smoke, fire, fake blood.</li>
+<li><b>Visual effects (VFX)</b> – digital effects added in <b>post-production</b>, CGI.</li>
+<li><b>Sound design</b> – creating and arranging sound for mood, realism and emotion: dialogue, sound effects, music.</li>
+<li><b>Colour grading</b> – adjusting all the colour to give the film one colour mood and tone.</li></ol>`},
+{h:'10. The art department team (general)', html:`<table><tr><th>Role</th><th>Job</th></tr>
 <tr><td>Production designer</td><td>Creative head; overall visual concept.</td></tr>
 <tr><td>Art director</td><td>Manages the art department, budget and construction schedule; turns designs into reality.</td></tr>
 <tr><td>Set designer / draughtsman</td><td>Technical drawings, floor plans, elevations.</td></tr>
-<tr><td>Concept artist / illustrator</td><td>Sketches and paintings of sets/scenes.</td></tr>
-<tr><td>Set decorator</td><td>Furnishes and dresses the set (furniture, curtains, decor).</td></tr>
-<tr><td>Property master (props master)</td><td>Sources, makes and manages props.</td></tr>
-<tr><td>Construction manager, carpenters, painters, scenic artists</td><td>Build and paint sets.</td></tr>
-<tr><td>Standby art / swing gang</td><td>On-set adjustments / dressing changes.</td></tr></table>
-<p>Works with: costume designer, makeup &amp; hair, DoP/gaffer, VFX supervisor, location manager.</p>`},
-{h:'3. The design process', html:`<ol><li><b>Read &amp; analyse the script</b> – themes, characters, period, locations.</li>
-<li><b>Script breakdown</b> – list every set, location, prop, vehicle, special requirement per scene.</li>
-<li><b>Research</b> – history, culture, real places, photographs, paintings, films.</li>
-<li><b>Concept &amp; mood boards</b> – look, colour palette, textures.</li>
-<li><b>Sketches / concept art / storyboards</b>.</li>
-<li><b>Technical drawings</b> – floor plans (top view), elevations, models (physical or 3D).</li>
-<li><b>Budget &amp; schedule</b> – build vs location; approvals.</li>
-<li><b>Build, paint, age</b> sets; source props.</li>
-<li><b>Dress</b> the set; continuity photos.</li>
-<li><b>On-set support</b> during the shoot; strike (dismantle) &amp; store.</li></ol>`},
-{h:'4. Sets vs locations', html:`<table><tr><th>Studio set</th><th>Location</th></tr>
+<tr><td>Concept artist / illustrator</td><td>Sketches and paintings of sets/scenes; storyboards.</td></tr>
+<tr><td>Set decorator</td><td>Furnishes and dresses the set.</td></tr>
+<tr><td>Property master</td><td>Sources, makes and manages props.</td></tr>
+<tr><td>Construction team</td><td>Carpenters, painters, scenic artists build the set.</td></tr></table>
+<p><b>Television art director:</b> in TV the art director often designs and runs the studio sets (news desks, talk-show sets, game shows) that must work for <b>multi-camera</b> angles and studio lighting, built from flats, risers, cycloramas and backdrops, and redressed quickly between programmes.</p>`},
+{h:'11. Script breakdown & storyboard (general)', html:`<p><b>Script breakdown</b> – reading the script scene by scene and listing every set, location, prop, costume, vehicle, special effect and special requirement. It is the starting point for budget, schedule and design. Typically colour-coded on breakdown sheets.</p>
+<p><b>Storyboard</b> – a series of drawings (like a comic strip) showing each planned shot: framing, camera angle, movement and action. It lets the director, DOP and PD "see the film before the shoot", plan sets that are actually seen on camera, and save time and money.</p>
+<p><b>Design process in order:</b> script analysis → breakdown → research → mood board &amp; colour palette → sketches/storyboard → floor plans &amp; elevations → budget → build &amp; dress the set → on-set support → strike.</p>`},
+{h:'12. Studio set vs location & types of props (general)', html:`<table><tr><th>Studio set</th><th>Location</th></tr>
 <tr><td>Full control of light, sound, weather</td><td>Realism, authentic atmosphere</td></tr>
-<tr><td>Walls can be removed ("wild walls") for camera</td><td>Fixed spaces, limited control</td></tr>
-<tr><td>Building cost and time</td><td>Location fees, permits, travel</td></tr>
-<tr><td>Can be reused / redressed</td><td>Noise, public, weather problems</td></tr></table>
-<p>Other types: <b>practical location</b> (used as is), <b>dressed location</b>, <b>composite set</b>, <b>virtual set</b> (green screen/LED volume), <b>miniatures</b>, <b>matte paintings</b>/set extensions (VFX).</p>
-<p>TV studio sets: news desks, talk-show sets – flats, risers, cyclorama, backdrops; must suit multi-camera angles and lighting.</p>`},
-{h:'5. Props & set dressing', html:`<ul><li><b>Hand props</b> – handled by actors (phone, cup, gun).</li><li><b>Set props / set dressing</b> – furniture and decor that make the space believable.</li><li><b>Action props</b> – used in action; often duplicates.</li><li><b>Hero props</b> – detailed props seen in close-up; <b>background props</b>.</li><li><b>Breakaway props</b> – made to break safely (sugar glass, balsa).</li><li><b>Practicals</b> – working lights/TVs in the scene.</li><li>Continuity: props in the same place each take; photos &amp; notes.</li></ul>`},
-{h:'6. Visual storytelling tools', html:`<ul><li><b>Colour palette</b> – limited colours for mood and character (warm = comfort/nostalgia; cold blue = isolation; colour change shows character arc).</li>
-<li><b>Texture &amp; ageing</b> – worn walls show poverty/time; clean shiny for wealth/modernity.</li>
-<li><b>Space &amp; scale</b> – cramped rooms feel trapped; huge spaces feel powerful or lonely.</li>
-<li><b>Period accuracy</b> – objects, signage, vehicles must fit the era (avoid anachronisms).</li>
-<li><b>Symbolism</b> – objects with meaning (e.g. a kite as freedom).</li>
-<li><b>Genre conventions</b> – horror (shadows, decay), sci-fi (clean lines, tech).</li>
-<li><b>Mise-en-scène</b> – everything in the frame: set, props, costume, makeup, lighting, actor placement.</li></ul>`}
+<tr><td>Removable "wild walls" for camera</td><td>Fixed spaces, limited control</td></tr>
+<tr><td>Building cost and time</td><td>Location fees, permits, travel</td></tr></table>
+<p><b>Props:</b> hand props (handled by actors) · set props / set dressing (furniture &amp; decor) · hero props (detailed, seen in close-up) · breakaway props (break safely) · practicals (working lamps/TVs in shot).</p>`}
 ],
 terms:[
-['Production design','Creating the overall visual look of a production.'],
-['Production designer','Head of the art department, responsible for the visual concept.'],
-['Art director','Manages the art department, budget and construction.'],
-['Set decorator','Furnishes and dresses sets.'],
-['Props master','Sources and manages props.'],
-['Script breakdown','Listing every set, prop and requirement from the script.'],
-['Mood board','Collage of images, colours and textures showing the intended look.'],
-['Floor plan','Top-view drawing of a set showing layout and camera positions.'],
-['Elevation','Front/side drawing of a set wall showing heights and details.'],
-['Wild wall','Removable set wall that allows camera access.'],
-['Flat','Wooden-framed panel used to build set walls.'],
-['Cyclorama','Curved backdrop giving an infinite background.'],
+['Production designer','"Visual architect" of the film; head of the Art Department, responsible for everything visual.'],
+['Art director','Works under the PD; executes the visual concept and supervises set construction and daily art work.'],
+['Mood board','Visual collage of textures, images, colours and text that defines the look and feel of a project.'],
+['Mood words','Words on a mood board describing the feeling, e.g. calm, bold, luxury, raw, minimal.'],
+['Floor plan','Scaled top-view drawing of a set/location showing walls, doors, furniture, actor movement, camera & light positions.'],
+['Mise-en-scène','"Placing on stage" – everything in front of the camera: setting, lighting, costume & makeup, props, performance, framing.'],
+['Location scouting','Finding real locations that fit the story, time period and social class.'],
+['Set design','Creating the physical space where a scene takes place.'],
+['Props','Objects used by actors; they show character without dialogue.'],
+['SFX','Practical effects made on set – explosions, rain, smoke, fire, fake blood.'],
+['VFX','Digital effects added in post-production, e.g. CGI.'],
+['Colour grading','Adjusting all the colour to give the film one mood and tone.'],
+['German Expressionism','German film movement (1910s–20s, after WWI) using distorted sets, high-contrast light and exaggeration to show inner fear and madness.'],
+['The Cabinet of Dr. Caligari','1920 German Expressionist film with painted, distorted sets; theme of insanity and control.'],
+['Metropolis','1927 German Expressionist film – futuristic sets, class conflict, machine dominance.'],
+['Script breakdown','Listing every set, prop and requirement from the script, scene by scene.'],
+['Storyboard','Drawings of each planned shot, showing framing, angle and action.'],
+['Colour palette','The planned set of main colours for a production\'s look.'],
 ['Hero prop','Highly detailed prop seen in close-up.'],
-['Breakaway prop','Prop designed to break safely.'],
-['Practical','Working light/device visible in the scene.'],
-['Anachronism','Object that does not belong to the story\'s time period.'],
-['Mise-en-scène','Everything placed in front of the camera.'],
-['Colour palette','Planned set of colours for a production\'s look.'],
-['Set dressing','Objects that decorate the set to make it believable.'],
-['Strike','Dismantling a set after shooting.']
+['Practical','Working light/device visible in the scene.']
 ],
 mcq:[
-['Head of the art department:',['Production designer','Gaffer','Editor','Sound mixer'],0,''],
-['A top-view drawing of a set is a:',['Floor plan','Elevation','Storyboard','Call sheet'],0,''],
-['A removable set wall is a:',['Wild wall','Flat','Riser','Cyc'],0,''],
-['A prop designed to shatter safely:',['Breakaway prop','Hero prop','Practical','Set dressing'],0,''],
-['A working lamp seen in shot is a:',['Practical','Key light','Flag','Hero prop'],0,''],
-['A smartphone in a 1960s period drama is an:',['Anachronism','Hero prop','Symbol','Practical'],0,''],
-['Listing all sets and props from the script is:',['Script breakdown','Strike','Grading','Blocking'],0,''],
-['Main advantage of a studio set:',['Full control of lighting and sound','Lowest cost always','Authentic realism','No planning needed'],0,''],
-['The person who furnishes and decorates sets:',['Set decorator','Art director','Colourist','DoP'],0,''],
-['Everything placed in front of the camera is called:',['Mise-en-scène','Montage','Coverage','Blocking'],0,'']
+['The production designer is often called the:',['Visual architect of the film','Captain of the ship','Voice of the film','Editor of the film'],0,'Class notes: PD = "visual architect" and head of the Art Department.'],
+['Who works under the production designer and executes the concept daily?',['Art director','DOP','Producer','Colourist'],0,''],
+['Which is NOT one of the PD\'s five duties in the class notes?',['Editing the final cut','Location scouting','Managing props','Managing the budget'],0,'The five: visual concept, set design, location scouting, props, budget.'],
+['In Parasite (2019), the rich family\'s house was:',['Built as a set specifically for the film','A real home rented for the shoot','Made fully with CGI','A miniature'],0,''],
+['Which PD managed physical and digital sets on Avatar (2009)?',['Rick Carter','Peter Lamont','Fiona Crombie','Lee Ha-jun'],0,''],
+['On a mood board, the "feeling" comes from the mood board, while the "structure" comes from the:',['Sketch','Call sheet','Script','Budget'],0,''],
+['A mood board focused on texture and physical materials is a:',['Material mood board','Concept mood board','Digital mood board','Printed mood board'],0,''],
+['A floor plan is drawn from a:',['Top view','Front view','Side view','Camera view'],0,''],
+['Mise-en-scène is a French term meaning:',['Placing on stage','Putting in shot','Cutting together','Behind the scene'],0,''],
+['German Expressionism developed in Germany mainly after:',['World War I','World War II','The Cold War','The French Revolution'],0,''],
+['Which film is a famous German Expressionist work with painted distorted sets?',['The Cabinet of Dr. Caligari','Titanic','Avatar','Parasite'],0,''],
+['Practical effects such as rain, smoke and fake blood created on set are:',['SFX','VFX','CGI','Grading'],0,''],
+['Deep red and gold on a mood board usually suggest:',['Power and wealth','Cold and isolation','Nature and calm','Poverty'],0,''],
+['Who supervises set construction and decoration?',['Art director','Production designer','Director','Gaffer'],0,'PD approves designs; art director supervises construction.']
 ],
 exam_q:[
-{q:'Explain the role of the production designer and the structure of the art department.',m:12,a:`Production designer: creates the visual concept of the production with the director and DoP; interprets the script into sets, locations, colours and props; supervises the art department; manages design budget; ensures visual consistency with costume, makeup and lighting.
-Art department: art director (management, budget, construction schedule), set designer/draughtsman (technical drawings), concept artist, set decorator (furnishing), props master (props), construction team (carpenters, painters, scenic artists), standby art.`},
-{q:'Describe the production design process from script to shoot.',m:15,a:`1. Script analysis – themes, characters, period, mood.
-2. Script breakdown – sets, locations, props per scene.
-3. Research – historical/cultural references, photos, films.
-4. Concept – mood boards, colour palette, textures.
-5. Sketches/concept art/storyboards with the director.
-6. Technical drawings – floor plans, elevations, models.
-7. Budget & schedule – decide build vs location; approvals.
-8. Construction, painting, ageing; sourcing props.
-9. Set dressing and continuity photographs.
-10. On-set standby support; strike and storage after the shoot.`},
-{q:'Compare shooting in a studio set and a real location.',m:8,a:`Studio set: total control of light, sound and weather; wild walls for camera; can redesign spaces; reusable; but construction cost/time and may look artificial.
-Location: authentic look and atmosphere; quick if suitable; but permits and fees, noise, public interference, weather, limited space for equipment, little control.
-Choice depends on budget, script needs, schedule and the number of scenes in that space.`},
-{q:'How does production design help tell a story? Explain with examples.',m:10,a:`• Colour palette expresses mood/character arc (warm tones for happy past, cold blue for loneliness).
-• Texture and ageing show economic status and time (cracked walls of a poor home).
-• Space and scale show power or isolation (huge empty office of a lonely boss).
-• Period details create believable time (old radios, signboards in a 1970s Sri Lankan village).
-• Props as symbols (a kite as freedom, a broken clock as stopped time).
-• Genre conventions (dark, decaying spaces in horror).
-Together they form the mise-en-scène that supports the story without words.`}
+{q:'Who is a production designer? Explain the duties and responsibilities of a production designer with examples.',m:15,a:`The production designer (PD) is the "visual architect" of a film and the head of the Art Department, responsible for everything visual the audience sees.
+1. Visual concept – turns the script into a visual concept with the director and DOP (texture, colour palette, mood); makes a mood board to align the team. e.g. Titanic (1997): Peter Lamont used the original shipbuilders' plans for the rich and low-class rooms.
+2. Set design – builds sets in a studio or uses real locations; manages the art director and construction coordinator; sets reflect the character's psychology. e.g. Parasite (2019): the house was built for the film.
+3. Location scouting – finds locations that match the time period and social class, then adjusts props and colours. e.g. Gangs of New York (2002), Little Women (2019).
+4. Managing props – every prop a character touches tells their personality without dialogue. e.g. Titanic's crested silverware and the diamond necklace show wealth.
+5. Managing the budget – accountable for the art budget, balancing creativity with time and money; CGI adds complexity. e.g. Avatar (2009): Rick Carter kept physical and digital sets consistent.
+Also leads and collaborates with the whole art team.`},
+{q:'What is a mood board? Explain its key elements, types and importance.',m:12,a:`Definition: a visual collage of textures, images, colours and text that defines the direction and look/feel of a creative project.
+Key elements: colour palette; images & references; textures & materials (fabric, paper, metal, digital); typography; mood words (calm, bold, luxury, raw, minimal).
+Types: physical (printed), digital (software), concept (mood & emotion), material (texture & physical materials).
+Importance: 1 universal communication – translates the director's vision (Titanic: warm golden 1st class vs cold grey boiler room); 2 establishes colour palette & psychology (red/gold = power); 3 accuracy & research for period films (The King 2019 – whitewashed walls, dirt); 4 technical planning – blueprint for construction (Titanic staircase); 5 budget & time management – estimate cost and equipment.
+Example: crime documentary mood board – black/grey/red, low light, rough texture, "tension, reality, mystery".`},
+{q:'Compare the production designer and the art director.',m:8,a:`PD – head of art department; creates the overall visual concept; works with director & DOP; decides style, colour palette and theme; mainly pre-production; approves set designs, props and locations; responsible for the final visual look.
+Art director – works under the PD; executes and manages the concept; works with set designer and art crew; implements designs to plan; mainly active during production; supervises set construction and decoration; responsible for daily art department work.`},
+{q:'What is a floor plan? Explain its elements and importance in production design.',m:10,a:`A floor plan is a scaled drawing showing the layout of a set or location from a top view; it helps the PD plan space, movement and composition before the shoot. Made in pre-production with the director, DOP and art department.
+Elements: walls & partitions, doors & windows, furniture & set dressing, camera positions, lighting sources, entry & exit points.
+Importance: visualise the set; efficient use of space; plan actor movement; camera placement & angle; lighting arrangement; set construction guidance; continuity & consistency.
+By stage: pre-production (plan size, save time/budget, avoid last-minute changes); production (guide actors and crew, coordinate departments); post (visual continuity).
+Advantages: fewer errors, better teamwork, saves time & cost, better visual storytelling.`},
+{q:'Explain German Expressionism and its influence on production design and modern cinema.',m:12,a:`German Expressionism was an artistic and cinematic movement in Germany (1910s–1920s, after WWI) that expressed inner emotions, fear, anxiety and psychological conflict instead of natural reality. It reflected post-war trauma and instability, influenced by expressionist painting and theatre.
+Characteristics: distorted sets & architecture; exaggerated acting; high-contrast lighting with heavy shadows; symbolic props; unnatural makeup & costume (pale faces, dark eyes); themes of madness and fear; stylised composition where visuals dominate dialogue.
+Techniques: painted shadows, irregular camera angles, heavy makeup, simplified symbolic settings.
+Films: The Cabinet of Dr. Caligari (1920), Destiny (1921), Waxworks (1924), Metropolis (1927).
+Influence: film noir, horror, psychological thrillers, directors like Tim Burton; changed visual storytelling and introduced mood-based cinema.`},
+{q:'What is mise-en-scène? List the elements of production design.',m:8,a:`Mise-en-scène ("placing on stage") is everything in front of the camera, conveying mood, meaning and character without dialogue: setting/location, lighting, costume & makeup, props, actor performance & movement, framing & composition.
+Elements of production design: set design, props, costume, makeup, SFX (practical, on set), VFX (digital, post), sound design, colour grading.`}
 ],
 files:[]
 });

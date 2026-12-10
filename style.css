@@ -172,7 +172,7 @@ mark{background:#ffe58a;color:#000;border-radius:3px;padding:0 2px}
 /* source labels */
 .notes.s-g,.notes.s-p{border-left:4px solid var(--mute)}
 .notes.s-m{border-left:4px solid var(--warn)}
-.notes.s-c{border-left:4px solid var(--ok)}
+.notes.s-c,.notes.s-n{border-left:4px solid var(--ok)}
 .notes > div:first-child .pill{margin-bottom:6px}
 
 /* files */
