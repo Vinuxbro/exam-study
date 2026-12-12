@@ -1,6 +1,6 @@
 M({
 id:'prodesign', code:'Basics of Production Design', title:'Basics of Production Design', lecturer:'', basis:'mixed',
-overview:`<b>Updated from your handwritten class notes ("production design 5 ii").</b> Sections 1–9 follow the class notes: the production designer's duties (with the film examples used in class), mood boards, PD vs art director, floor plans, mise-en-scène, German Expressionism and the elements of production design. The last page of the notes lists the revision topics: <b>script breakdown, mood board, colour palette, floor plan, art director, production designer, storyboard, props, set design, television art director</b>. Sections 10–12 are general extras.`,
+overview:`<b>New: section 13 comes from your class-note page "Basic of Production Designing".</b> <b>Updated from your handwritten class notes ("production design 5 ii").</b> Sections 1–9 follow the class notes: the production designer's duties (with the film examples used in class), mood boards, PD vs art director, floor plans, mise-en-scène, German Expressionism and the elements of production design. The last page of the notes lists the revision topics: <b>script breakdown, mood board, colour palette, floor plan, art director, production designer, storyboard, props, set design, television art director</b>. Sections 10–12 are general extras.`,
 notes:[
 {h:'1. Who is the production designer?', html:`<ul><li>The production designer (PD) is the <b>"visual architect" of a film</b> and the <b>head of the Art Department</b>.</li>
 <li>Responsible for <b>everything visual the audience can see</b> – the entire visual side.</li></ul>
@@ -67,14 +67,29 @@ notes:[
 <tr><td>Property master</td><td>Sources, makes and manages props.</td></tr>
 <tr><td>Construction team</td><td>Carpenters, painters, scenic artists build the set.</td></tr></table>
 <p><b>Television art director:</b> in TV the art director often designs and runs the studio sets (news desks, talk-show sets, game shows) that must work for <b>multi-camera</b> angles and studio lighting, built from flats, risers, cycloramas and backdrops, and redressed quickly between programmes.</p>`},
-{h:'11. Script breakdown & storyboard (general)', html:`<p><b>Script breakdown</b> – reading the script scene by scene and listing every set, location, prop, costume, vehicle, special effect and special requirement. It is the starting point for budget, schedule and design. Typically colour-coded on breakdown sheets.</p>
+{h:'11. Script breakdown & storyboard', html:`<p><b>Script breakdown</b> – reading the script scene by scene and listing every set, location, prop, costume, vehicle, special effect and special requirement. It is the starting point for budget, schedule and design. Typically colour-coded on breakdown sheets.</p>
 <p><b>Storyboard</b> – a series of drawings (like a comic strip) showing each planned shot: framing, camera angle, movement and action. It lets the director, DOP and PD "see the film before the shoot", plan sets that are actually seen on camera, and save time and money.</p>
 <p><b>Design process in order:</b> script analysis → breakdown → research → mood board &amp; colour palette → sketches/storyboard → floor plans &amp; elevations → budget → build &amp; dress the set → on-set support → strike.</p>`},
-{h:'12. Studio set vs location & types of props (general)', html:`<table><tr><th>Studio set</th><th>Location</th></tr>
+{h:'12. Studio set vs location & types of props', html:`<table><tr><th>Studio set</th><th>Location</th></tr>
 <tr><td>Full control of light, sound, weather</td><td>Realism, authentic atmosphere</td></tr>
 <tr><td>Removable "wild walls" for camera</td><td>Fixed spaces, limited control</td></tr>
 <tr><td>Building cost and time</td><td>Location fees, permits, travel</td></tr></table>
-<p><b>Props:</b> hand props (handled by actors) · set props / set dressing (furniture &amp; decor) · hero props (detailed, seen in close-up) · breakaway props (break safely) · practicals (working lamps/TVs in shot).</p>`}
+<p><b>Props:</b> hand props (handled by actors) · set props / set dressing (furniture &amp; decor) · hero props (detailed, seen in close-up) · breakaway props (break safely) · practicals (working lamps/TVs in shot).</p>`},
+{h:'13. Class notes – basics of production designing & "cinematic"', html:`<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Production design</b></td><td>Creating the overall visual appearance of a production</td></tr>
+<tr><td><b>Art direction</b></td><td>Managing the visual style and appearance of a production</td></tr>
+<tr><td><b>Art director</b></td><td>Person who manages and organises the art department</td></tr>
+<tr><td><b>Script breakdown</b></td><td>Identifying all visual and practical requirements in a script</td></tr>
+<tr><td><b>Location hunting</b></td><td>Finding suitable places for filming</td></tr>
+<tr><td><b>Floor planning</b></td><td>Preparing a layout of a studio or set</td></tr>
+<tr><td><b>Model making</b></td><td>Creating a small 3D model of a set</td></tr>
+<tr><td><b>Set dressing</b></td><td>Decorating a set with furniture and other items</td></tr>
+<tr><td><b>Props</b></td><td>Objects used by actors during a production</td></tr>
+<tr><td><b>Costumes</b></td><td>Clothes worn by actors to represent characters</td></tr>
+<tr><td><b>Special effects</b></td><td>Creating artificial effects for film and television</td></tr>
+<tr><td><b>Virtual production</b></td><td>Using digital technology to create filming environments</td></tr></table>
+<p><b>Cinematic</b> = creating a visual experience that <b>looks and feels like a movie</b>. It uses camera angles, lighting, composition, colour, movement, sound and production design to communicate emotion and tell a story visually.</p>
+<p><b>Five main elements of cinematic:</b> cinematic <b>lighting</b> · <b>composition</b> · <b>colour</b> · <b>character design</b> · <b>camera work</b>.</p>`}
 ],
 terms:[
 ['Production designer','"Visual architect" of the film; head of the Art Department, responsible for everything visual.'],
@@ -96,7 +111,11 @@ terms:[
 ['Storyboard','Drawings of each planned shot, showing framing, angle and action.'],
 ['Colour palette','The planned set of main colours for a production\'s look.'],
 ['Hero prop','Highly detailed prop seen in close-up.'],
-['Practical','Working light/device visible in the scene.']
+['Practical','Working light/device visible in the scene.'],
+['Location hunting','Finding suitable places for filming.'],
+['Model making','Creating a small 3D model of a set before building it.'],
+['Virtual production','Using digital technology to create filming environments.'],
+['Cinematic','A visual experience that looks and feels like a movie.']
 ],
 mcq:[
 ['The production designer is often called the:',['Visual architect of the film','Captain of the ship','Voice of the film','Editor of the film'],0,'Class notes: PD = "visual architect" and head of the Art Department.'],
@@ -112,7 +131,11 @@ mcq:[
 ['Which film is a famous German Expressionist work with painted distorted sets?',['The Cabinet of Dr. Caligari','Titanic','Avatar','Parasite'],0,''],
 ['Practical effects such as rain, smoke and fake blood created on set are:',['SFX','VFX','CGI','Grading'],0,''],
 ['Deep red and gold on a mood board usually suggest:',['Power and wealth','Cold and isolation','Nature and calm','Poverty'],0,''],
-['Who supervises set construction and decoration?',['Art director','Production designer','Director','Gaffer'],0,'PD approves designs; art director supervises construction.']
+['Who supervises set construction and decoration?',['Art director','Production designer','Director','Gaffer'],0,'PD approves designs; art director supervises construction.'],
+['Creating a small 3D version of a set is called:',['Model making','Set dressing','Floor planning','Location hunting'],0,''],
+['Using digital technology to create filming environments is:',['Virtual production','Script breakdown','Set dressing','Art direction'],0,''],
+['Which is one of the five main elements of cinematic?',['Camera work','Budget','Casting','Distribution'],0,'Lighting, composition, colour, character design, camera work.'],
+['Decorating a set with furniture and other items is:',['Set dressing','Model making','Props making','Virtual production'],0,'']
 ],
 exam_q:[
 {q:'Who is a production designer? Explain the duties and responsibilities of a production designer with examples.',m:15,a:`The production designer (PD) is the "visual architect" of a film and the head of the Art Department, responsible for everything visual the audience sees.
@@ -140,7 +163,10 @@ Techniques: painted shadows, irregular camera angles, heavy makeup, simplified s
 Films: The Cabinet of Dr. Caligari (1920), Destiny (1921), Waxworks (1924), Metropolis (1927).
 Influence: film noir, horror, psychological thrillers, directors like Tim Burton; changed visual storytelling and introduced mood-based cinema.`},
 {q:'What is mise-en-scène? List the elements of production design.',m:8,a:`Mise-en-scène ("placing on stage") is everything in front of the camera, conveying mood, meaning and character without dialogue: setting/location, lighting, costume & makeup, props, actor performance & movement, framing & composition.
-Elements of production design: set design, props, costume, makeup, SFX (practical, on set), VFX (digital, post), sound design, colour grading.`}
+Elements of production design: set design, props, costume, makeup, SFX (practical, on set), VFX (digital, post), sound design, colour grading.`},
+{q:'What does "cinematic" mean? Explain its main elements and the role of production design.',m:10,a:`Cinematic means creating a visual experience that looks and feels like a movie, using camera angles, lighting, composition, colour, movement, sound and production design to communicate emotion and tell the story visually.
+Elements: lighting (mood, depth), composition (placing subjects in the frame), colour (palette for emotion), character design (costume, makeup, props), camera work (angles and movement).
+Production design supplies sets, locations, props, set dressing and costumes, so the camera has a believable, emotional world to photograph.`}
 ],
 files:[]
 });

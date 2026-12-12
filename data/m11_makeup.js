@@ -1,6 +1,6 @@
 M({
 id:'makeup', code:'Makeup in AV Production', title:'Application of Makeup in AV Production', lecturer:'Mr. Oshan Yapa Amarasekara', basis:'class',
-overview:`<b>New: sections 10–14 come from your handwritten class notes ("make up") – creating characters, materials, the prosthetic process, artist challenges, stage drama makeup, prosthetic materials and life casting.</b> <b>Covers:</b> what makeup is, categories of makeup (straight, stylized, character, fantastic/absurd), basic makeup materials &amp; tools, advanced makeup (corrective, character, ageing, prosthetic, SFX, airbrush, body paint), characters &amp; prosthetic characters, SFX vs prosthetic makeup, materials (latex, silicone, gelatin, foam latex), SFX props, and mood boards.`,
+overview:`<b>New: sections 15–18 come from your 9 photographed class-note pages</b> – basic vs advanced makeup, artist skills, the purpose of every product, and how to design and create a prosthetic character. <b>New: sections 10–14 come from your handwritten class notes ("make up") – creating characters, materials, the prosthetic process, artist challenges, stage drama makeup, prosthetic materials and life casting.</b> <b>Covers:</b> what makeup is, categories of makeup (straight, stylized, character, fantastic/absurd), basic makeup materials &amp; tools, advanced makeup (corrective, character, ageing, prosthetic, SFX, airbrush, body paint), characters &amp; prosthetic characters, SFX vs prosthetic makeup, materials (latex, silicone, gelatin, foam latex), SFX props, and mood boards.`,
 notes:[
 {h:'1. What is makeup in AV production?', html:`<ul><li><b>Makeup</b> = a creative and technical process using cosmetic products and artistic techniques to <b>modify, enhance or transform</b> appearance according to aesthetic, cultural or performance requirements.</li>
 <li>Purpose in film/TV: make actors look natural under lights &amp; camera (HD shows every flaw), match continuity, express <b>character</b> (age, health, status, period, emotion), create effects (wounds, creatures), support the story and the production design.</li>
@@ -95,7 +95,58 @@ notes:[
 <p><b>Life casting</b> = making a <b>3D mould of a person's body part</b> so the artist can build custom prosthetics.</p>
 <ul><li><b>Why:</b> <b>perfect fit</b> (moves naturally when the actor talks) · <b>safety &amp; comfort</b> (artist works on the cast, not the actor) · <b>realistic detail</b> (wrinkles, texture).</li>
 <li><b>Materials:</b> <b>alginate</b> (makes the mould) · plaster bandage · body double (silicone) · <b>acrylic powder</b> (strength and smoothness).</li>
-<li><b>Steps:</b> preparation → apply alginate → hard shell (plaster bandage) → removal → final cast.</li></ul>`}
+<li><b>Steps:</b> preparation → apply alginate → hard shell (plaster bandage) → removal → final cast.</li></ul>`},
+{h:'15. Class notes – purposes, types, skills; basic vs advanced', html:`<p><b>Purpose of makeup:</b> enhance natural beauty · conceal skin imperfections · create different characters · show age, injuries or fantasy effects · support storytelling in film, TV and theatre.</p>
+<table><tr><th>Type</th><th>Use</th></tr>
+<tr><td>Beauty</td><td>Enhances facial features</td></tr><tr><td>Corrective</td><td>Covers blemishes, balances features</td></tr><tr><td>Bridal</td><td>Weddings</td></tr><tr><td>Fashion</td><td>Fashion shows, photography</td></tr><tr><td>Theatrical</td><td>Stage performances</td></tr><tr><td>Special effects (SFX)</td><td>Wounds, scars, burns, monsters</td></tr><tr><td>Prosthetic</td><td>Prosthetic pieces completely transform the person</td></tr></table>
+<table><tr><th>Basic makeup</th><th>Advanced makeup</th></tr>
+<tr><td>Everyday beauty</td><td>Character transformation</td></tr><tr><td>Simple techniques</td><td>Professional techniques</td></tr><tr><td>Beauty enhancement</td><td>Artistic and dramatic transformation</td></tr><tr><td>Foundation, lipstick, eyeshadow</td><td>Prosthetics, SFX, airbrush, body painting</td></tr><tr><td>Personal use</td><td>Film, TV, theatre, fashion, photography</td></tr></table>
+<p><b>Ten topics in advanced makeup:</b> 1 corrective · 2 character · 3 ageing · 4 prosthetic · 5 SFX · 6 airbrush · 7 body painting · <b>8 editorial &amp; fashion</b> (magazine shoots, runway, creative looks) · <b>9 fantasy</b> (fairies, aliens, monsters, mythical creatures) · <b>10 film &amp; television</b> (continuity, HD makeup, character consistency throughout filming).</p>
+<p><b>Skills required:</b> facial anatomy · colour theory · skin preparation · product knowledge · prosthetic application · sculpture and mould making · painting and texturing · hygiene and sanitation · character analysis · creativity and design principles.</p>
+<p><b>More challenges for the artist:</b> meeting client expectations · time pressure · long working hours · keeping up with industry trends · budget limits · product availability · continuous professional development.</p>`},
+{h:'16. Class notes – normal makeup materials, product by product', html:`<p><b>Why use the right tools:</b> apply evenly · precision · blending · different effects · more professional results.</p>
+<table><tr><th>Product</th><th>What it does</th></tr>
+<tr><td>1 Face primer</td><td>Smooths skin, makeup lasts longer, controls oil, adds hydration</td></tr>
+<tr><td>2 Foundation</td><td>Evens skin tone, covers imperfections, smooth base, supports camera makeup</td></tr>
+<tr><td>3 Liquid concealer</td><td>Covers imperfections, reduces dark circles, highlights features, clean base</td></tr>
+<tr><td>4 Blusher</td><td>Colour to cheeks, fresh look, face structure, restores natural colour under camera lighting</td></tr>
+<tr><td>5 Eyeshadow</td><td>Colour on eyelids, depth and dimension, defines eyes</td></tr>
+<tr><td>6 Eyeliner</td><td>Defines eye shape, makes eyes prominent, creates different eye shapes</td></tr>
+<tr><td>7 False eyelashes</td><td>Length and volume; attractive, expressive eyes</td></tr>
+<tr><td>8 Mascara</td><td>Darkens lashes, adds length and volume, opens the eyes</td></tr>
+<tr><td>9 Eyebrow pencil</td><td>Defines brows, fills gaps, creates symmetry and character</td></tr>
+<tr><td>10 Eye lenses</td><td>Change eye colour, special effects, character transformation</td></tr>
+<tr><td>11 Lipstick</td><td>Adds colour, balances the makeup, improves camera appearance</td></tr>
+<tr><td>12 Lip liner</td><td>Defines and corrects lip shape, prevents lipstick bleeding, fuller lips</td></tr>
+<tr><td>13 Tooth enamel</td><td>Changes tooth colour, character and film effects</td></tr>
+<tr><td>14 Mastix spirit gum</td><td>Attaches prosthetics, facial hair, wigs and hairpieces; durable hold</td></tr>
+<tr><td>15 Wigs</td><td>Change hairstyle, colour, length; show time periods</td></tr>
+<tr><td>16 False beard</td><td>Shows age, changes personality, supports character</td></tr></table>`},
+{h:'17. Class notes – character profile & special materials', html:`<p><b>Film characters</b> bring a story to life: their actions, decisions, emotions and relationships drive the narrative.</p>
+<table><tr><th>Physiology</th><th>Sociology</th><th>Psychology</th></tr>
+<tr><td>Sex, age, height and weight, colour of hair/skin/eyes, appearance, defects, heredity</td><td>Religion, race and nationality, place in the community, political affiliations, interests and hobbies</td><td>Moral standards and personal life, goals and ambitions, temperament, attitude toward life</td></tr></table>
+<p><b>Special effects makeup</b> = creative techniques used in film, theatre and TV to create illusions that change an actor's appearance. Four parts: <b>SFX makeup · SFX dummy · SFX tools · SFX foods (food props)</b>.</p>
+<p><b>Special materials:</b> silicone · latex · wax · Bondo · <b>Super Baldiez</b> (bald caps) · SFX gelatin. <b>Silicone</b> comes as two parts, <b>A + B</b>, mixed together – <b>Platsil Gel-10</b> or <b>Dragon Skin</b>.</p>
+<p><b>Also in the SFX kit:</b> silicone <b>deadener/softener</b> (makes silicone softer and more skin-like) · Pros-Aide (adhesive) · Snappy G · skin colour palette · illustrator colours · fake blood · effects remover · dental plaster.</p>`},
+{h:'18. Class notes – designing & creating a prosthetic character', html:`<table><tr><th>Character</th><th>Prosthetic character</th></tr>
+<tr><td>The role or person in the story</td><td>A character created or transformed with prosthetic makeup</td></tr>
+<tr><td>Little or no special makeup needed</td><td>Requires prosthetic appliances</td></tr>
+<tr><td>Focus on story and personality</td><td>Focus on physical transformation as well as character</td></tr></table>
+<p><b>A. Design – 5 steps:</b></p><ol>
+<li><b>Character concept</b> – human or creature? hero or villain? realistic or fantasy? young or old?</li>
+<li><b>Character background</b> – the story behind the look (a warrior injured in battle, a witch who has lived 300 years, a creature mutated by science).</li>
+<li><b>Visual research</b> – references and mood board: features, skin texture, wrinkles, scars, animal characteristics, cultural references.</li>
+<li><b>Design the character</b> – concept sketches: face shape, nose, forehead, chin, ears, skin details.</li>
+<li><b>Determine prosthetic requirements</b> – forehead, nose, chin, cheek and ear pieces.</li></ol>
+<p><b>B. Create – 6 steps:</b></p><ol>
+<li><b>Sculpting</b> – in clay on a life cast of the actor (wrinkles, scars, facial changes).</li>
+<li><b>Mould making</b> – plaster, fibreglass or silicone moulds.</li>
+<li><b>Casting</b> – final pieces in silicone or foam latex.</li>
+<li><b>Application</b> – prosthetic adhesives and blending.</li>
+<li><b>Painting and finishing</b> – skin tones, veins, age spots, blood.</li>
+<li><b>Costume and hair</b> – costume, wig, facial hair complete the character.</li></ol>
+<p><b>Eight categories of prosthetic character:</b></p><table><tr><th>Category</th><th>Examples</th></tr>
+<tr><td>Ageing</td><td>Old men and women; historical figures at different ages</td></tr><tr><td>Creature</td><td>Werewolves, ape-like creatures, reptilian beings</td></tr><tr><td>Fantasy</td><td>Elves, goblins, trolls, giants</td></tr><tr><td>Historical / biographical</td><td>Political leaders, historical figures</td></tr><tr><td>Monster</td><td>Zombies, orcs</td></tr><tr><td>Alien</td><td>Large foreheads, unusual skin, non-human features</td></tr><tr><td>Injury &amp; trauma</td><td>Burn victims, missing limbs</td></tr><tr><td>Mutant / sci-fi</td><td>Mutants, cyborg–human hybrids</td></tr></table>`}
 ],
 terms:[
 ['Makeup','Creative and technical process to modify, enhance or transform appearance.'],
@@ -130,7 +181,14 @@ terms:[
 ['Alginate','Soft material mixed to make life-cast moulds.'],
 ['SFX gelatin','Gelatin + glycerin + water material for wounds and burns; reusable.'],
 ['Bondo','Prosthetic paste stronger than wax for burns and raised scars.'],
-['Kumadori','Kabuki stage makeup – coloured lines show character type.']
+['Kumadori','Kabuki stage makeup – coloured lines show character type.'],
+['Editorial makeup','Creative makeup for magazine shoots and runway.'],
+['Character concept','First design step – human/creature, hero/villain, realistic/fantasy, young/old.'],
+['Silicone deadener','Additive that makes silicone softer and more skin-like.'],
+['Platsil Gel-10 / Dragon Skin','Two-part (A + B) silicones for prosthetics.'],
+['Super Baldiez','Liquid plastic used for making bald caps.'],
+['Lip liner','Defines lip shape and prevents lipstick bleeding.'],
+['Injury & trauma character','Needs prosthetic wounds – burn victims, missing limbs.']
 ],
 mcq:[
 ['Makeup that keeps an actor looking natural and healthy is:',['Straight makeup','Stylized makeup','Fantastic makeup','Prosthetic makeup'],0,''],
@@ -155,7 +213,16 @@ mcq:[
 ['The most professional, heat-resistant, waterproof prosthetic material is:',['Silicone','Wax','Latex','Gelatin'],0,''],
 ['In Kabuki makeup, blue lines represent:',['Villain / ghost / evil spirit','Hero','Supernatural monster','Royalty'],0,'Red = hero, brown = supernatural.'],
 ['Making a 3D mould of an actor\'s face is called:',['Life casting','Contouring','Running the mould','Ageing'],0,''],
-['"Drama" comes from the Greek "dran", meaning:',['To do / to act','To speak','To sing','To see'],0,'']
+['"Drama" comes from the Greek "dran", meaning:',['To do / to act','To speak','To sing','To see'],0,''],
+['Which belongs to advanced makeup?',['Airbrush and prosthetics','Everyday lipstick','Simple foundation','Personal beauty use'],0,''],
+['Which product prevents lipstick bleeding?',['Lip liner','Primer','Mascara','Blusher'],0,''],
+['The first step in designing a prosthetic character is:',['Character concept','Painting','Mould making','Costume and hair'],0,''],
+['Religion and place in the community belong to character:',['Sociology','Physiology','Psychology','Anatomy'],0,''],
+['Heredity and height belong to character:',['Physiology','Sociology','Psychology','Temperament'],0,''],
+['Zombies and orcs are examples of a:',['Monster character','Historical character','Ageing character','Biographical character'],0,''],
+['The last step when creating a prosthetic character is:',['Costume and hair','Sculpting','Casting','Mould making'],0,''],
+['Platsil Gel-10 and Dragon Skin are:',['Two-part silicones','Waxes','Adhesives','Powders'],0,''],
+['Restoring natural-looking colour under camera lighting is a job of:',['Blusher','Tooth enamel','Spirit gum','Primer'],0,'']
 ],
 exam_q:[
 {q:'Explain the four categories of makeup with examples.',m:12,a:`1. Straight (normal/general) makeup – natural, realistic; makes the actor look healthy and believable on camera; corrects skin tone and shine without changing features. e.g. newsreader, normal teledrama role.
@@ -194,7 +261,18 @@ Technical coordination: lighting (highlight/contour, gels), audience distance (e
 Transformation: naturalism vs stylisation; fantasy prosthetics/masks.
 Backstage: quick changes, continuity, hygiene. Goal: show the character's emotions.`},
 {q:'Compare the main prosthetic materials and explain life casting.',m:12,a:`Silicone – professional, realistic, heat-resistant, waterproof. Latex – beginner-friendly liquid rubber; wounds, ageing. Wax – soft, short-term; nose putty, small scars. Bondo – firmer; burns, raised scars. Gelatin – gelatin+glycerin+water; transparent, reusable.
-Life casting – 3D mould of a body part for custom prosthetics; perfect fit, comfort, detail; alginate → plaster shell → removal → final cast.`}
+Life casting – 3D mould of a body part for custom prosthetics; perfect fit, comfort, detail; alginate → plaster shell → removal → final cast.`},
+{q:'Differentiate basic and advanced makeup and list the topics of advanced makeup.',m:10,a:`Basic: everyday beauty, simple techniques, beauty enhancement, foundation/lipstick/eyeshadow, personal use.
+Advanced: character transformation, professional techniques, artistic and dramatic change, prosthetics/SFX/airbrush/body painting, used in film, TV, theatre, fashion, photography.
+Topics: corrective, character, ageing, prosthetic, SFX, airbrush, body painting, editorial & fashion, fantasy, film & television makeup.
+Skills: anatomy, colour theory, skin preparation, hygiene, sculpting and moulding, character analysis, creativity.`},
+{q:'Explain how you would design and create a prosthetic character for a film.',m:15,a:`Example: a witch who has lived for 300 years.
+Design: 1 concept (human or creature, hero or villain, realistic or fantasy, young or old); 2 background story; 3 visual research and mood board (texture, wrinkles, scars, cultural references); 4 concept sketches (face shape, nose, forehead, chin, ears); 5 decide pieces needed (nose, chin, cheeks, forehead).
+Create: 1 sculpt in clay on a life cast; 2 make moulds (plaster, fibreglass, silicone); 3 cast in silicone or foam latex; 4 apply with adhesive and blend the edges; 5 paint skin tones, veins, age spots, blood; 6 add costume, wig, facial hair.
+Finish with safe removal and continuity photos.`},
+{q:'What is a prosthetic character? Compare it with a normal character and describe its categories.',m:12,a:`A character whose appearance is created or significantly transformed with prosthetic makeup.
+Normal character: role in the story, little or no special makeup, focus on story and personality. Prosthetic character: needs appliances and focuses on physical transformation too.
+Categories: ageing (old people), creature (werewolves), fantasy (elves, goblins, trolls), historical/biographical (political leaders), monster (zombies, orcs), alien (large foreheads), injury & trauma (burns, missing limbs), mutant/sci-fi (cyborgs).`}
 ],
 files:['11 Application of Makeup in AV Production/Category of Makeup.pdf','11 Application of Makeup in AV Production/normal makeup materials.pdf','11 Application of Makeup in AV Production/Advanced makeup.pdf','11 Application of Makeup in AV Production/PROSTHETIC - New.pdf','11 Application of Makeup in AV Production/prosthetic materials.pdf','11 Application of Makeup in AV Production/sfx props.pdf','11 Application of Makeup in AV Production/introduction to characters.pdf','11 Application of Makeup in AV Production/mood board.pdf']
 });

@@ -122,12 +122,10 @@ terms:[
 ['Proxy','Low-resolution copy of footage used for smooth offline editing.'],
 ['"Schedule first, budget next"','The schedule determines the days/people you pay for, so build it first.'],
 ['Principal photography','Main shooting period; post-production begins after it.'],
-['Picture lock','Final approval of the edit – no more changes to cuts/timing; then sound, VFX, colour.'],
 ['Editor\'s cut','Editor\'s version before the director\'s feedback.'],
 ['Rush management','Backing up, checking and transcoding the day\'s footage.'],
 ['Transcoding','Converting media files into different formats or qualities.'],
 ['Codec','Coder-decoder – compresses/decompresses digital media.'],
-['Offline edit','Rough cut using low-resolution proxy files.'],
 ['Online edit','Final cut using full-resolution footage.'],
 ['Moviola','Film editing machine introduced in 1924.'],
 ['Post-production schedule','Task sheet listing post team, daily/weekly tasks and deadlines.']

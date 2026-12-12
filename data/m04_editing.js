@@ -135,8 +135,6 @@ terms:[
 ['Codec','Compressor/decompressor, e.g. H.264, ProRes.'],
 ['Container','File wrapper like MP4, MOV, MXF.'],
 ['Long-GOP','Inter-frame compression with I, P, B frames.'],
-['L-cut','Audio of the first shot continues over the next shot.'],
-['J-cut','Audio of the next scene starts before the picture cut.'],
 ['Graphic match cut','Cut between shots with similar shape, colour or movement.'],
 ['Sound bridge','Sound that carries across a cut to link scenes.'],
 ['Universal counting leader','8–10 s countdown with beep before a film for sync.'],
